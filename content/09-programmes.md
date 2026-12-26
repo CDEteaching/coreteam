@@ -1,9 +1,11 @@
 title: Study programmes
 summary: Bachelor Minor, Master Minor, Master Mono
-keywords: Kursübersicht Miro Stundenplan Studienprogramme Module Studienplan Zulassung Praktikum Reihenfolge
+keywords: ILIAS Formulare Formular forms Kursübersicht Miro Stundenplan Studienprogramme Module Studienplan Zulassung Praktikum Reihenfolge
 ---
 
 CDE offers five study programmes: three Bachelor Minors, one Master Minor and one specialised Master (Mono). They follow the [study plan of 9 November 2023](https://www.unibe.ch/e1006/e15237/e1524876/231129_SP_NachhaltigeEntwicklung_def_English_final_ger.pdf), in force since 1 August 2024. The German version is legally valid.
+
+Information, forms and more for all study programmes are on the [ILIAS overview page](https://ilias.unibe.ch/go/crs/900306) (UniBE login).
 
 | Programme | ECTS | Taught in | In short |
 | --- | --- | --- | --- |
