@@ -1,0 +1,13 @@
+@font-face{font-family:Roboto;font-weight:400;src:url({{roboto-400}}) format("woff2")}
+@font-face{font-family:Roboto;font-weight:700;src:url({{roboto-700}}) format("woff2")}
+@page{size:A4;margin:13mm 17mm}
+body{margin:0;font:9.3pt/1.38 Roboto,Arial,sans-serif;color:#222322}
+img{width:24mm;float:right;margin:0 0 6mm 8mm}
+h1{font-size:22pt;font-weight:400;line-height:1.1;margin:0}h2{font-size:14pt;font-weight:400;color:#6b685f;margin:2mm 0 5mm}
+h3{clear:both;font-size:12pt;background:#5e7021;color:#fff;padding:1.8mm 3mm;margin:5mm 0 0;break-after:avoid}
+.when{color:#6b685f;margin:2mm 0 1mm;break-after:avoid}
+a{color:#003a70}
+.steps{list-style:none;margin:0;padding:0}.steps li{position:relative;padding:1.7mm 0 1.7mm 8mm;border-bottom:.3mm solid #d8d5ce;break-inside:avoid}
+.steps li::before{content:"";position:absolute;left:.5mm;top:2.4mm;width:3.4mm;height:3.4mm;border:.35mm solid #5e7021;border-radius:.6mm}
+.steps .passive::before{display:none}.steps b{font-weight:400;color:#6b685f}.steps em{font-style:normal;color:#5e7021;margin-left:3mm}.steps p{margin:1mm 0 0}
+footer{margin-top:8mm;font-size:8.5pt;color:#6b685f}

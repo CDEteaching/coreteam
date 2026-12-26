@@ -10,7 +10,8 @@ keywords: Kurs planen neuer Kurs Kursidee Miro Kursübersicht KSL CTS Gastdozier
 - **Course entry:** Enter your course in CTS by **30 March** (autumn semester) or **30 September** (spring semester).
 - **Additional or external lecturers:** Talk to the study directorate first, also about the current rates. Fees must be agreed in advance.
 - **Assessment format and date:** Check the [planning list](https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList) (UniBE login) first, so that they fit with other courses.
-- **Evaluation:** New courses are always evaluated, all others every second year. Check in CTS that your course is registered. Forward the final report to studienleitungne.cde@unibe.ch.
+- **Evaluation:** New courses are always evaluated, all others every second year. Check in CTS that your course is registered.
+- **Evaluation report:** Forward the final report to studienleitungne.cde@unibe.ch.
 
 ## More on evaluation
 

@@ -1,0 +1,31 @@
+{
+ "roles": [["lead", "Lead lecturer", "Coordinating lecturer (lead lecturer)"], ["involved", "Involved lecturers", "Involved lecturers"], ["teaching-assistant", "Teaching assist.", "Teaching assistant"], ["student-assistant", "Student assist.", "Student assistant"], ["study-administration", "Study admin.", "Study administration"], ["study-coordination", "Study coord.", "Study coordination"]],
+ "phases": [
+  {"title": "Plan the course", "when": "Until 30 March for the autumn semester, until 30 September for the spring semester", "items": [
+   {"task": "Check your idea for a new course", "roles": ["lead"], "rules": ["planning/Idea for a new course"]},
+   {"task": "Put together the teaching team at CDE", "row": "Who to involve: teaching team", "rules": []},
+   {"task": "Involve guest lecturers", "row": "Who to involve: guest lecturers", "rules": ["planning/Additional or external lecturers"]},
+   {"task": "Enter the course in CTS", "row": "CTS entry", "rules": ["planning/Course entry"]},
+   {"task": "Set the assessment format and date", "row": "Assessment format and date", "rules": ["planning/Assessment format and date", "exams/Two exam dates"]},
+   {"task": "Plan the official UniBE evaluation", "row": "Plan official UniBE evaluation", "rules": ["planning/Evaluation"]}]},
+  {"title": "Prepare the semester", "when": "Before the semester starts", "items": [
+   {"task": "Check your room", "roles": ["lead", "involved"], "rules": ["preparing/Room"]},
+   {"task": "Check registrations", "roles": ["lead", "involved"], "rules": ["preparing/Registrations"]},
+   {"task": "Develop the content", "row": "Content design", "rules": []},
+   {"task": "Write and upload the info paper", "row": "Info paper", "rules": ["preparing/Info paper", "absence/Attendance"]},
+   {"task": "Manage the ILIAS course", "row": "Manage ILIAS course", "rules": []},
+   {"task": "Set up the digital reserve shelf", "row": "Digital reserve shelf", "rules": ["preparing/Digital reserve shelf"]}]},
+  {"title": "Teach", "when": "During the semester", "items": [
+   {"task": "Deliver the lecture or seminar", "row": "Deliver lecture", "rules": []},
+   {"task": "Supervise group projects and reports", "row": "Supervision of group projects", "rules": []},
+   {"task": "Communicate with students", "row": "Communication", "rules": []},
+   {"task": "Keep track of submissions", "row": "Keep track of submissions", "rules": ["absence/Late without a documented reason"]},
+   {"task": "Decide on late submissions", "roles": ["lead", "involved"], "rules": ["absence/Late with advance notice", "absence/Late without a documented reason"]}]},
+  {"title": "Assess and grade", "when": "Towards the end of the semester and after it", "items": [
+   {"task": "Design the assessment", "row": "Design assessment", "rules": []},
+   {"task": "Carry out the assessment", "row": "Carry out assessment", "rules": ["exams/Withdrawal", "exams/Missed exam or late withdrawal", "exams/Access arrangements"]},
+   {"task": "Grade and give feedback", "row": "Grading and feedback", "rules": ["grading/Assessment grid", "grading/Written exams", "grading/Suspected undisclosed AI use"]},
+   {"task": "Report the grades", "row": "Grade notification", "rules": ["grading/Grades in CTS"]},
+   {"task": "Close the evaluation", "roles": ["lead"], "rules": ["planning/Evaluation report"]}]}
+ ]
+}

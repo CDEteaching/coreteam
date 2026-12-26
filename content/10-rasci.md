@@ -1,10 +1,10 @@
 title: Who does what (RASCI)
 icon: table-cells
-summary: Tasks and roles from planning to grading
-keywords: RASCI Rollen Aufgaben Zuständigkeit verantwortlich
+summary: Your roadmap for a course, by role
+keywords: Fahrplan roadmap checklist PDF RASCI Rollen Aufgaben Zuständigkeit verantwortlich
 ---
 
-This matrix shows who does what when a course is planned, prepared and taught. Find your role in the top row, then read down the column.
+This matrix shows who does what when a course is planned, prepared and taught. Choose your role to get your roadmap for a course: your tasks in order, with the rules that apply. You can download it as a PDF.
 
 - **R (Responsible):** performs the task and delivers the work
 - **A (Accountable):** has overall accountability and decision-making authority

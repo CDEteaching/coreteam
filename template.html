@@ -43,6 +43,11 @@ code{font:15px/1.5 "Fira Code",Consolas,ui-monospace,monospace;background:var(--
 .rows{margin:0;max-width:900px}.rows>div{padding:12px 0;border-bottom:1px solid var(--line)}.rows>div:last-child{border-bottom:0}.rows dt{font-weight:700}.rows dd{margin:2px 0 0}
 .req{background:var(--soft);border-left:4px solid var(--akzent);border-radius:4px;padding:16px 20px 6px;margin:0 0 36px;max-width:940px}.req h2{font-size:16px;font-weight:700;color:var(--gruen);margin:0 0 2px}
 details{border-bottom:1px solid var(--line);max-width:900px}summary{cursor:pointer;padding:12px 0;font-weight:700}
+dialog{width:min(820px,calc(100vw - 24px));max-width:none;height:min(860px,calc(100dvh - 24px));max-height:none;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(15 23 34/.6)}
+.rmh,.rmf{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}#rmx{flex:none}.rmh p{margin:0;color:var(--mut);font-size:15px}.rmh h2{margin:0;font-size:24px}.rmf{border:0;border-top:1px solid var(--line)}
+.rmb{flex:1;overflow:auto;padding:16px 24px 24px}.rmb h3{background:var(--oliv-dunkel);color:var(--weiss);padding:8px 14px;border-radius:4px;margin:28px 0 0;font-size:17px}.when{color:var(--mut);margin:8px 0 0}
+.steps{list-style:none;margin:0;padding:0!important}.steps li{padding:14px 0;border-bottom:1px solid var(--line)}.steps li:last-child{border:0}.steps b{font-weight:400;color:var(--mut)}.steps em{font-style:normal;color:var(--gruen);font-size:15px;margin-left:12px}.steps p{margin:4px 0 0}
+#rmd{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:4px;background:var(--oliv-dunkel);color:var(--weiss);font-weight:700;text-decoration:none}
 mark{background:var(--mark);color:inherit}
 .scroll{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}thead th{background:var(--navy);color:#fff;border-bottom:0}tbody tr:nth-child(odd){background:var(--soft)}
 #rasci table{min-width:760px}#rasci th:not(:first-child),#rasci td:not(:first-child){text-align:center}#rasci td.on{background:var(--hit);font-weight:700;box-shadow:inset 3px 0 var(--akzent),inset -3px 0 var(--akzent)}#rasci th.on{background:var(--oliv-dunkel)}#rasci tr.off{display:none}
@@ -52,7 +57,7 @@ button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 1
 #results li a{padding:12px 4px}#results em{font-style:normal;background:var(--hit)}#count{color:var(--mut)}
 footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut);font-size:15px}
 @media(min-width:820px){.rows>div{display:grid;grid-template-columns:230px 1fr;gap:24px}.rows dd{margin:0}.tiles{grid-template-columns:repeat(4,1fr);gap:16px}.tiles.two{grid-template-columns:repeat(2,1fr);margin:0}.cols{grid-template-columns:1fr 1fr;gap:48px}#home .rows>div{grid-template-columns:140px 1fr}}
-@media print{header form,.back,button,.roles{display:none}}
+@media print{header form,.back,button,.roles,dialog{display:none}}
 </style>
 </head>
 <body class="start">
@@ -73,6 +78,8 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <div><dt><a href="https://unibe365.sharepoint.com/teams/cde-lehre.az">SharePoint</a></dt><dd>Team site and OneNote</dd></div>
 </dl></div></div></section>
 {{articles}}
+{{roadmaps}}
+<dialog id="rm" aria-labelledby="rmt"><div class="rmh"><div><p>Course roadmap</p><h2 id="rmt"></h2></div><button type="button" id="rmx">Close</button></div><div class="rmb" id="rmb" tabindex="0"></div><div class="rmf"><a id="rmd" download>Download as PDF</a></div></dialog>
 </main>
 <footer>Centre for Development and Environment (CDE), University of Bern. Points under <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
 <script>{
@@ -92,10 +99,14 @@ const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hid
   a.append(b,s);a.addEventListener('click',ev=>{ev.preventDefault();const same=location.hash==a.getAttribute('href');if(same)go(1);else{history.pushState(null,'',a.getAttribute('href'));go(1)}const d=i.e&&i.e.closest('details');if(d)d.open=true;if(i.e)i.e.scrollIntoView({block:'center'})});li.append(a);return li}))};
 q.addEventListener('input',find);$('f').addEventListener('submit',e=>{e.preventDefault();find()});addEventListener('hashchange',go);addEventListener('popstate',go);
 document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(b){const p=b.closest('.copy').querySelector('p'),o=b.dataset.o||=b.textContent,c=p.cloneNode(true);c.querySelectorAll('a').forEach(a=>a.replaceWith(`${a.textContent} (${a.href})`));let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied':'Selected, press Ctrl+C';setTimeout(()=>b.textContent=o,2500)}});
+// Fahrplan pro Rolle als Fenster, das PDF liegt fertig unter roadmaps/
+const maps=[...document.querySelectorAll('template[id^=rm-]')],dlg=$('rm');
+const openMap=m=>{$('rmt').textContent=m.dataset.name;$('rmb').replaceChildren(m.content.cloneNode(true));$('rmd').href='roadmaps/course-roadmap-'+m.id.slice(3)+'.pdf';dlg.showModal();$('rmb').scrollTop=0};
+$('rmx').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.closest('a[href^="#"]'))dlg.close()});
 // RASCI: eigene Rolle wählen
-const tb=document.querySelector('#rasci table');if(tb){const rows=[...tb.rows],names=[...rows[0].cells].map(c=>c.textContent),box=document.createElement('div');box.className='roles';box.innerHTML='<span>Show the tasks of:</span>';let cur=0;
+const tb=document.querySelector('#rasci table');if(tb){const rows=[...tb.rows],names=[...rows[0].cells].map(c=>c.textContent),box=document.createElement('div');box.className='roles';box.innerHTML='<span>Your roadmap as:</span>';let cur=0;
  const show=n=>{cur=cur==n?0:n;box.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1==cur));rows.forEach((r,k)=>{const grp=k&&r.cells[0].querySelector('strong');[...r.cells].forEach((c,i)=>c.classList.toggle('on',i==cur&&i>0));r.classList.toggle('off',!!(cur&&k&&!grp&&!r.cells[cur].textContent.trim()))})};
- names.slice(1).forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>show(i+1));box.append(b)});tb.closest('.scroll').before(box)}
+ names.slice(1).forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.setAttribute('aria-haspopup','dialog');b.addEventListener('click',()=>{if(cur!=i+1)show(i+1);openMap(maps[i])});box.append(b)});tb.closest('.scroll').before(box)}
 go();
 }</script>
 </body>

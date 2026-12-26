@@ -1,5 +1,5 @@
 """Baut docs/index.html aus content/*.md und template.html.  Aufruf: pip install markdown && python build.py"""
-import base64, html, pathlib, re
+import base64, concurrent.futures, datetime, hashlib, html, json, pathlib, re, shutil, subprocess, tempfile
 import markdown
 
 ROOT = pathlib.Path(__file__).parent
@@ -34,6 +34,60 @@ for f in sorted((ROOT / "content").glob("*.md")):
         h = re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h[23]>|$)", r"<details><summary>\1</summary>\2</details>", h, flags=re.S)
     pages.append({"id": f.stem.split("-", 1)[1], "html": h, **meta})
 
+# Fahrplan pro Rolle: Aufgaben aus der RASCI-Tabelle, Regeln wörtlich aus den Themenseiten (Zuordnung in roadmap.json)
+SITE = "https://cdeteaching.github.io/coreteam/"
+plan = json.loads((ROOT / "roadmap.json").read_text(encoding="utf-8"))
+by_id = {p["id"]: p["html"] for p in pages}
+MEANS = {"A/R": "You are accountable and do it", "A": "You are accountable", "R": "You do it", "S": "You support", "R/S": "You do it or support",
+         "S/R": "You support or do it", "(R)": "You contribute if agreed", "C": "You are consulted", "I": "You are informed", "C/I": "You are consulted or informed"}
+plain = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+table = [[plain(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, flags=re.S)] for tr in re.findall(r"<tr>(.*?)</tr>", by_id["rasci"], flags=re.S)]
+
+
+def rule(ref):
+    page, label = ref.split("/", 1)
+    l = re.escape(label)
+    m = re.search(rf"<dt>{l}</dt><dd>(.*?)</dd>", by_id[page], flags=re.S) or re.search(rf"<h2>{l}</h2>\s*<p>(.*?)</p>", by_id[page], flags=re.S)
+    if not m:
+        raise SystemExit(f"roadmap.json: Regel «{ref}» gibt es nicht.")
+    return m[1].replace(" (see below)", ' (see <a href="#preparing">Preparing the semester</a>)')
+
+
+used = set()
+
+
+def roadmap(rid, column, name):
+    col, out = table[0].index(column), []
+    for ph in plan["phases"]:
+        items = ""
+        for it in ph["items"]:
+            if "row" in it:
+                hit = [r for r in table if r[0].startswith(it["row"])]
+                if len(hit) != 1:
+                    raise SystemExit(f"roadmap.json: Zeile «{it['row']}» passt auf {len(hit)} Zeilen der RASCI-Tabelle.")
+                used.add(hit[0][0])
+                letter = hit[0][col]
+                if not letter:
+                    continue
+                note = MEANS[letter]
+            elif rid in it["roles"]:
+                letter, note = "R", ""
+            else:
+                continue
+            rules = "" if set(letter) <= set("CI/") else "".join(f"<p>{'<b>' + x.split('/', 1)[1] + ':</b> ' if len(it['rules']) > 1 else ''}{rule(x)}</p>" for x in it["rules"])
+            items += f'<li{" class=passive" if set(letter) <= set("CI/") else ""}><strong>{html.escape(it["task"])}</strong>{f"<em>{note}</em>" if note else ""}{rules}</li>'
+        if items:
+            out.append(f'<h3>{ph["title"]}</h3><p class="when">{ph["when"]}</p><ul class="steps">{items}</ul>')
+    intro = re.search(rf"<summary>{re.escape(name)}</summary>\s*<p>(.*?)</p>", by_id["rasci"], flags=re.S)[1]
+    return f"<p>{intro}</p>" + "".join(out)
+
+
+roadmaps = {rid: (name, roadmap(rid, column, name)) for rid, column, name in plan["roles"]}
+missing = [r[0] for r in table[1:] if r[0] not in used and r[0] not in {"Term planning (start early enough)", "Term preparation", "Teaching delivery", "Student supervision"}]
+if missing:
+    raise SystemExit(f"roadmap.json: diese RASCI-Aufgaben fehlen: {missing}")
+templates = "\n".join(f'<template id="rm-{rid}" data-name="{html.escape(name)}">{body}</template>' for rid, (name, body) in roadmaps.items())
+
 e = html.escape
 sections = "\n".join(
     f'<article id="{p["id"]}" data-k="{e(p["keywords"])}" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">{e(p["title"])}</h1>{p["html"]}</article>'
@@ -42,7 +96,7 @@ icon = lambda n: re.sub(r'<!--.*?-->', '', (ROOT / 'assets/icons' / f'{n}.svg').
 card = lambda p: f'<li><a href="#{p["id"]}">{icon(p["icon"])}<strong>{e(p["title"])}</strong><span>{e(p["summary"])}</span></a></li>'
 t = (ROOT / "template.html").read_text(encoding="utf-8")
 out = (t.replace("{{situations}}", "".join(map(card, pages[:8]))).replace("{{reference}}", "".join(map(card, pages[8:])))
-        .replace("{{articles}}", sections))
+        .replace("{{articles}}", sections).replace("{{roadmaps}}", templates))
 # Logo und Schrift direkt einbetten, damit die Seite nichts von fremden Servern lädt
 for key, name, mime in [("logo", "cde-logo-en.png", "image/png"), ("roboto-400", "roboto-latin-400-normal.woff2", "font/woff2"),
                         ("roboto-700", "roboto-latin-700-normal.woff2", "font/woff2")]:
@@ -50,4 +104,33 @@ for key, name, mime in [("logo", "cde-logo-en.png", "image/png"), ("roboto-400",
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs/index.html").write_text(out, encoding="utf-8")
 (ROOT / "docs/.nojekyll").touch()
+
+# PDF pro Rolle, nur neu gedruckt, wenn sich der Inhalt geändert hat (braucht Chrome oder Chromium)
+pdf_dir = ROOT / "docs/roadmaps"
+pdf_dir.mkdir(exist_ok=True)
+css = (ROOT / "roadmap-pdf.css").read_text(encoding="utf-8")
+uri = lambda n, m: f"data:{m};base64," + base64.b64encode((ROOT / "assets" / n).read_bytes()).decode()
+css = css.replace("{{roboto-400}}", uri("roboto-latin-400-normal.woff2", "font/woff2")).replace("{{roboto-700}}", uri("roboto-latin-700-normal.woff2", "font/woff2"))
+digest = hashlib.sha256((css + json.dumps(roadmaps)).encode()).hexdigest()
+stamp = pdf_dir / "source.sha256"
+chrome = next(filter(None, map(shutil.which, ["google-chrome", "chromium", "chrome"])), None)
+if not stamp.exists() or stamp.read_text().strip() != digest:
+    if not chrome:
+        raise SystemExit("Der Fahrplan hat sich geändert, für die PDFs fehlt Chrome oder Chromium.")
+    today = datetime.date.today().strftime("%d %B %Y").lstrip("0")
+
+    def pdf(rid):
+        name, body = roadmaps[rid]
+        body = body.replace('href="#', f'href="{SITE}#')
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp) / "r.html"
+            src.write_text(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Course roadmap: {html.escape(name)}</title><style>{css}</style>'
+                           f'<img src="{uri("cde-logo-en.png", "image/png")}" alt="University of Bern, CDE"><h1>Course roadmap</h1><h2>{html.escape(name)}</h2>{body}'
+                           f'<footer>As of {today}. Current version: <a href="{SITE}">{SITE}</a>. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>', encoding="utf-8")
+            subprocess.run([chrome, "--headless", "--no-sandbox", "--disable-gpu", f"--user-data-dir={tmp}/p", "--no-pdf-header-footer",
+                            f"--print-to-pdf={pdf_dir / f'course-roadmap-{rid}.pdf'}", src.as_uri()], check=True, capture_output=True, timeout=60)
+
+    with concurrent.futures.ThreadPoolExecutor(3) as ex:
+        list(ex.map(pdf, roadmaps))
+    stamp.write_text(digest + "\n")
 print(f"{len(pages)} Seiten, {len(out)//1024} KB")
