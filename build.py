@@ -62,9 +62,9 @@ def responsible(row, col):
     if "R" in row[col]:
         return ""
     lead = [w for w, x in zip(WHO, row[1:]) if "A" in x]
-    doing = [w for w, x in zip(WHO, row[1:]) if "R" in x and "A" not in x]
     if "A" in row[col]:
-        return f"Carried out by: {join(doing)}."
+        return "carried out by " + join([w for w, x in zip(WHO, row[1:]) if "R" in x and x != "(R)"])
+    doing = [w for w, x in zip(WHO, row[1:]) if "R" in x and "A" not in x and x != "(R)"]
     both = any("A" in x and "R" in x for x in row[1:])
     return f"Responsible: {join(lead)}" + (f"{', together with' if both else '. Carried out by:'} {join(doing)}" if doing else "") + "."
 
@@ -86,6 +86,8 @@ def roadmap(rid, column, name):
                 if not letter:
                     continue
                 note, who = MEANS[letter], responsible(hit[0], col)
+                if letter == "A":
+                    note, who = f"{note}, {who}", ""
             elif rid in it["roles"]:
                 letter, note, who = "R", "", ""
             else:

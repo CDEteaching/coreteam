@@ -3,8 +3,8 @@
  "phases": [
   {"title": "Plan the course", "when": "Until 30 March for the autumn semester, until 30 September for the spring semester", "items": [
    {"task": "Check your idea for a new course", "roles": ["lead"], "rules": ["planning/Idea for a new course"]},
-   {"task": "Put together the teaching team at CDE", "what": "The team for the course is put together. Consultation is for budget reasons.", "row": "Who to involve: teaching team", "rules": ["planning/Teaching team"]},
-   {"task": "Involve guest lecturers", "what": "Guest lecturers are chosen for the course. Consultation is for budget reasons.", "row": "Who to involve: guest lecturers", "rules": ["planning/Additional or external lecturers"]},
+   {"task": "Put together the teaching team at CDE", "what": "The team for the course is put together. The study coordination is consulted for budget reasons.", "row": "Who to involve: teaching team", "rules": ["planning/Teaching team"]},
+   {"task": "Involve guest lecturers", "what": "Guest lecturers are chosen for the course. The study coordination is consulted for budget reasons.", "row": "Who to involve: guest lecturers", "rules": ["planning/Additional or external lecturers"]},
    {"task": "Enter the course in CTS", "what": "The course is entered in CTS, with the information from the teaching secretariat's Excel file.", "row": "CTS entry", "rules": ["planning/Course entry"]},
    {"task": "Set the assessment format and date", "what": "Format and date are set and aligned with the other courses.", "row": "Assessment format and date", "rules": ["planning/Assessment format and date", "exams/Two exam dates"]},
    {"task": "Plan the official UniBE evaluation", "row": "Plan official UniBE evaluation", "rules": ["planning/Evaluation"]}]},
@@ -20,7 +20,7 @@
    {"task": "Supervise group projects and reports", "row": "Supervision of group projects", "rules": []},
    {"task": "Communicate with students", "what": "Students get answers to their questions, for example on requirements and deadlines.", "row": "Communication", "rules": []},
    {"task": "Announce room or time changes", "roles": ["lead", "involved", "teaching-assistant", "student-assistant"], "rules": ["preparing/Room or time changes"]},
-   {"task": "Keep track of submissions", "what": "Submissions in ILIAS are checked for completeness and deadlines.", "row": "Keep track of submissions", "rules": ["absence/Late without a documented reason"]},
+   {"task": "Keep track of submissions", "what": "They check who has submitted what, and when.", "row": "Keep track of submissions", "rules": ["absence/Late without a documented reason"]},
    {"task": "Decide on late submissions", "roles": ["lead", "involved"], "rules": ["absence/Late with advance notice", "absence/Late without a documented reason"]}]},
   {"title": "Assess and grade", "when": "Towards the end of the semester and after it", "items": [
    {"task": "Design the assessment", "what": "The assignment or exam is prepared.", "row": "Design assessment", "rules": []},
