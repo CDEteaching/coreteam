@@ -1,4 +1,5 @@
-title: I am preparing the semester
+title: Preparing the semester
+icon: clipboard-list
 summary: Info paper, roles, templates and files
 keywords: Raum Raumzuteilung room Anmeldung Anmeldefenster Platzbeschränkung Priorität SEMP Austausch mobility Semester vorbereiten Infopapier Vorlagen Ablage Server Rollen
 ---

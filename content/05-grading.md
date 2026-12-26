@@ -1,4 +1,5 @@
-title: I am grading
+title: Grading
+icon: scale-balanced
 summary: Grids, deadlines, failed assessments
 keywords: KI AI policy Plagiat plagiarism Noten bewerten Bewertungsraster ungenügend Kompensation Wiederholung zweiter Versuch KSL Frist
 ---

@@ -1,4 +1,5 @@
-title: I am supervising student work
+title: Supervising student work
+icon: user-graduate
 summary: Master's thesis, expenses, publishing
 keywords: Co-Supervisor Budget Feldbesuch Examinatorenliste Masterarbeit Betreuung Spesen Feldarbeit Verteidigung Schlussprüfung Zenodo publizieren
 ---

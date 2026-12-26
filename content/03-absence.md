@@ -1,5 +1,6 @@
-title: Someone is absent or submits late
-summary: Attendance, late submissions, extensions
+title: Absence and late submissions
+icon: user-clock
+summary: Attendance, extensions, missed deadlines
 keywords: abwesend krank Arztzeugnis verspätet Abgabe Nachfrist Präsenz Anwesenheit Verlängerung sick
 ---
 

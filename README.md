@@ -11,4 +11,4 @@ Das Repository und die Seite sind öffentlich. Keine Personennamen, Zugangsdaten
 
 ## Gestaltung
 
-Farben, Schrift und Radien folgen dem CDE Design System (hell und dunkel), die Werte stehen oben in `template.html`. Logo und Schrift Roboto (Lizenz: `assets/roboto-LICENSE.txt`) liegen in `assets/` und werden beim Bauen eingebettet. Das Logo nie verändern und nur auf Weiss zeigen.
+Farben, Schrift und Radien folgen dem CDE Design System (hell und dunkel), die Werte stehen oben in `template.html`. Logo und Schrift Roboto (Lizenz: `assets/roboto-LICENSE.txt`) liegen in `assets/` und werden beim Bauen eingebettet. Die Icons sind Font Awesome Free (CC BY 4.0, `assets/icons/LICENSE.txt`); jede Seite nennt ihres in der Zeile `icon:`. Das Logo nie verändern und nur auf Weiss zeigen.

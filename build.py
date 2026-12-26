@@ -38,9 +38,10 @@ e = html.escape
 sections = "\n".join(
     f'<article id="{p["id"]}" data-k="{e(p["keywords"])}" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">{e(p["title"])}</h1>{p["html"]}</article>'
     for p in pages)
-card = lambda p: f'<li><a href="#{p["id"]}"><strong>{e(p["title"])}</strong><span>{e(p["summary"])}</span></a></li>'
+icon = lambda n: re.sub(r'<!--.*?-->', '', (ROOT / 'assets/icons' / f'{n}.svg').read_text(encoding='utf-8'), flags=re.S).replace('<svg ', '<svg aria-hidden="true" fill="currentColor" ', 1)
+card = lambda p: f'<li><a href="#{p["id"]}">{icon(p["icon"])}<strong>{e(p["title"])}</strong><span>{e(p["summary"])}</span></a></li>'
 t = (ROOT / "template.html").read_text(encoding="utf-8")
-out = (t.replace("{{situations}}", "".join(map(card, pages[:7]))).replace("{{reference}}", "".join(map(card, pages[7:])))
+out = (t.replace("{{situations}}", "".join(map(card, pages[:8]))).replace("{{reference}}", "".join(map(card, pages[8:])))
         .replace("{{articles}}", sections))
 # Logo und Schrift direkt einbetten, damit die Seite nichts von fremden Servern lädt
 for key, name, mime in [("logo", "cde-logo-en.png", "image/png"), ("roboto-400", "roboto-latin-400-normal.woff2", "font/woff2"),

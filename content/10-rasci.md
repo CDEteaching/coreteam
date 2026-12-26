@@ -1,4 +1,5 @@
 title: Who does what (RASCI)
+icon: table-cells
 summary: Tasks and roles from planning to grading
 keywords: RASCI Rollen Aufgaben Zuständigkeit verantwortlich
 ---

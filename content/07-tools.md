@@ -1,4 +1,5 @@
-title: I am looking for a tool or teaching support
+title: Tools and teaching support
+icon: toolbox
 summary: ILIAS, Miro, software, teaching tips
 keywords: Werkzeug Software Lizenz Didaktik Umfrage Statistik
 ---

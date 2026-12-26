@@ -1,4 +1,5 @@
-title: I am planning a course
+title: Planning a course
+icon: calendar-days
 summary: Course entry, team, assessment, evaluation
 keywords: Kurs planen neuer Kurs Kursidee Miro Kursübersicht KSL CTS Gastdozierende Honorar Lehrauftrag Evaluation Zwischenevaluation Schlussevaluation TAN QR Frist Termin Eingabefrist deadline
 ---

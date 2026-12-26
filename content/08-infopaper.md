@@ -1,4 +1,5 @@
 title: Texts for the info paper
+icon: copy
 summary: Ready to copy, in English and German
 keywords: Präsenz Anwesenheit Infopapier Textbausteine KI Logo Nachteilsausgleich verspätete Abgaben
 ---
