@@ -18,7 +18,7 @@
   {"title": "Teach", "when": "During the semester", "items": [
    {"task": "Deliver the lecture or seminar", "row": "Deliver lecture", "rules": []},
    {"task": "Supervise group projects and reports", "row": "Supervision of group projects", "rules": []},
-   {"task": "Communicate with students", "row": "Communication", "rules": []},
+   {"task": "Communicate with students", "row": "Communication", "rules": ["preparing/Room or time changes"]},
    {"task": "Keep track of submissions", "row": "Keep track of submissions", "rules": ["absence/Late without a documented reason"]},
    {"task": "Decide on late submissions", "roles": ["lead", "involved"], "rules": ["absence/Late with advance notice", "absence/Late without a documented reason"]}]},
   {"title": "Assess and grade", "when": "Towards the end of the semester and after it", "items": [
