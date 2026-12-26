@@ -3,7 +3,7 @@
  "phases": [
   {"title": "Plan the course", "when": "Until 30 March for the autumn semester, until 30 September for the spring semester", "items": [
    {"task": "Check your idea for a new course", "roles": ["lead"], "rules": ["planning/Idea for a new course"]},
-   {"task": "Put together the teaching team at CDE", "row": "Who to involve: teaching team", "rules": []},
+   {"task": "Put together the teaching team at CDE", "row": "Who to involve: teaching team", "rules": ["planning/Teaching team"]},
    {"task": "Involve guest lecturers", "row": "Who to involve: guest lecturers", "rules": ["planning/Additional or external lecturers"]},
    {"task": "Enter the course in CTS", "row": "CTS entry", "rules": ["planning/Course entry"]},
    {"task": "Set the assessment format and date", "row": "Assessment format and date", "rules": ["planning/Assessment format and date", "exams/Two exam dates"]},
