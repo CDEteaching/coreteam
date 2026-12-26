@@ -14,7 +14,7 @@
    {"task": "Develop the content", "row": "Content design", "rules": []},
    {"task": "Write and upload the info paper", "row": "Info paper", "rules": ["preparing/Info paper", "absence/Attendance"]},
    {"task": "Manage the ILIAS course", "row": "Manage ILIAS course", "rules": []},
-   {"task": "Set up the digital reserve shelf", "row": "Digital reserve shelf", "rules": ["preparing/Digital reserve shelf"]}]},
+   {"task": "Set up the digital reserve shelf (voluntary)", "row": "Digital reserve shelf", "rules": ["preparing/Digital reserve shelf"]}]},
   {"title": "Teach", "when": "During the semester", "items": [
    {"task": "Deliver the lecture or seminar", "row": "Deliver lecture", "rules": []},
    {"task": "Supervise group projects and reports", "row": "Supervision of group projects", "rules": []},

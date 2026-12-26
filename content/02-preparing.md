@@ -28,4 +28,4 @@ These folders are on the CDE teaching server. You need access to the university 
 - **Bachelor:** `\education\03_Studienprogramme_NE\01_BSc_Mi_NE_CDE`
 - **Master:** `\education\03_Studienprogramme_NE\00_Master SusTrafo`
 - **Course overviews:** `\education\03_Studienprogramme_NE\03_Studienleitung\Veranstaltungsangebot`
-- **Digital reserve shelf:** [DigiSem manual](https://ilias.unibe.ch/go/wiki/wpage_15167_2572718)
+- **Digital reserve shelf:** Voluntary. See the [DigiSem manual](https://ilias.unibe.ch/go/wiki/wpage_15167_2572718)
