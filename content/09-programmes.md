@@ -1,6 +1,6 @@
 title: Study programmes
 summary: Bachelor Minor, Master Minor, Master Mono
-keywords: Studienprogramme Module Studienplan Zulassung Praktikum Reihenfolge
+keywords: Kursübersicht Miro Stundenplan Studienprogramme Module Studienplan Zulassung Praktikum Reihenfolge
 ---
 
 CDE offers five study programmes: three Bachelor Minors, one Master Minor and one specialised Master (Mono). They follow the [study plan of 9 November 2023](https://www.unibe.ch/e1006/e15237/e1524876/231129_SP_NachhaltigeEntwicklung_def_English_final_ger.pdf), in force since 1 August 2024. The German version is legally valid.
@@ -61,6 +61,7 @@ CDE offers five study programmes: three Bachelor Minors, one Master Minor and on
 
 ### Good to know
 
+- **Course overview:** The [Miro board](https://miro.com/app/board/uXjVG45Ndgk=/?share_link_id=139463839295) shows the mandatory and elective courses for first-year and second-year students in the weekly timetable. Use it for orientation, and look at it first if you have an idea for a new course.
 - **Admission:** Bachelor's degree with 60 ECTS in sustainable development or equivalent. Up to 30 additional ECTS can be required. Applicants go through an assessment and an interview.
 - **Master's thesis:** usually starts in the third semester and is completed within 12 months. It ends with a 60-minute final examination.
 - **Internship:** can be credited with up to 10 ECTS after consultation with the study directorate.
