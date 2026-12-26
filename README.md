@@ -16,3 +16,7 @@ Farben, Schrift und Radien folgen dem CDE Design System (hell und dunkel), die W
 ## Fahrplan pro Rolle
 
 Das Fenster und die PDFs in `docs/roadmaps/` entstehen beim Bauen. Die Aufgaben kommen aus der Tabelle in `content/10-rasci.md`, die Regeln wörtlich aus den Themenseiten, die Zuordnung steht in `roadmap.json`. Wird eine Regel oder Aufgabe umbenannt, bricht `build.py` mit einem Hinweis ab. Für die PDFs braucht es Chrome oder Chromium.
+
+## Fehlermeldungen
+
+Der Link am Fuss jeder Seite öffnet das Formular in `.github/ISSUE_TEMPLATE/report.yml` (öffentlich, braucht ein GitHub-Konto) oder eine E-Mail an die Studienleitung. Korrekturen gehen erst nach Freigabe durch die Studienleitung online. `Fixes #Nummer` im Commit schliesst die Meldung.

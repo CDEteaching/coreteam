@@ -1,0 +1,39 @@
+name: Report a problem
+description: Something on the teaching page is wrong, missing, unclear or does not work
+title: "[Page] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Do not include student names, matriculation numbers, passwords or personal data. You can write in English or German.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Which page is it about?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Information is wrong or out of date
+        - Information is missing or unclear
+        - A link or download does not work
+        - Display or search problem
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What should it say or do instead?
+      description: Optional
