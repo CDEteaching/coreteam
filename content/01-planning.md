@@ -11,13 +11,13 @@ keywords: Excel Sekretariat Kurs planen neuer Kurs Kursidee Miro Kursübersicht 
 - **Teaching team:** Put it together in consultation with the study directorate.
 - **Additional or external lecturers:** Talk to the study directorate first, also about the current rates. Fees must be agreed in advance.
 - **Assessment format and date:** Check the [planning list](https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList) (UniBE login) first, so that they fit with other courses.
-- **Evaluation:** New courses are always evaluated, all others every second year. The student assistants contact the lecturers to plan it. Check in CTS that your course is registered.
+- **Evaluation:** New courses are always evaluated, all others every second year. The student assistants contact the lecturers to plan it. Check in [CTS](https://www.ksl.unibe.ch/) that your course is registered.
 - **Evaluation report:** Forward the final report to studienleitungne.cde@unibe.ch.
 
 ## More on evaluation
 
 - **Closing date:** By default three days after the second-to-last session. You can change it.
-- **Interim evaluation:** Possible during the semester, to improve a running course.
+- **[Interim evaluation](https://www.unibe.ch/studium/werkzeuge_und_arbeitshilfen/fuer_lehrende/lehrveranstaltungsevaluation/zwischenevaluation/index_ger.html):** Possible during the semester, to improve a running course (page in German).
 - **Teaching teams:** Can be evaluated together.
 - **TAN survey:** Sends each student a personal link. Only for rare cases, for example if a guest lecturer cannot be expected to show the QR code.
 

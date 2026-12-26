@@ -13,4 +13,4 @@ keywords: Prüfung Abmeldung Prüfungstermin zweiter Termin Nachteilsausgleich v
 
 - **Missed exam or late withdrawal:** Forward the case to the study directorate, which decides.
 - **Second date failed:** There is no further attempt in the same semester. The next one is when the course is offered again.
-- **Access arrangements:** Refer students to the study directorate. The dates are in the [info paper texts](#infopaper).
+- **Access arrangements:** Refer students to the study directorate and to the [UniBE information](https://www.unibe.ch/university/portrait/self_image/equal_opportunities/topics/respectful_and_inclusive_study_and_work_environment/disability_and_chronic_illness/access_arrangements/index_eng.html). The dates are in the [info paper texts](#infopaper).

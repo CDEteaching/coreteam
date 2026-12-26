@@ -6,6 +6,9 @@ ROOT = pathlib.Path(__file__).parent
 FORBIDDEN = {r"\d{1,3}(\.\d{1,3}){3}": "IP-Adresse", r"(?i)\bpw\s*:|passwor[dt]\s*:": "Passwort",
              r"\b\d{2}-\d{3}-\d{3}\b": "Matrikelnummer",
              r"\bCHF\b|\bFr\.\s*\d": "Betrag"}
+# Verweise wie «RSL Art. 23» werden automatisch verlinkt (englische Fassungen, rechtsgültig ist die deutsche)
+LAW = {"RSL": "https://www.philnat.unibe.ch/unibe/portal/fak_naturwis/content/e17061/e148293/e874794/190612_RSL_Phil-nat18_englisch_ger.pdf",
+       "study plan": "https://www.unibe.ch/e1006/e15237/e1524876/231129_SP_NachhaltigeEntwicklung_def_English_final_ger.pdf"}
 pages = []
 for f in sorted((ROOT / "content").glob("*.md")):
     raw = f.read_text(encoding="utf-8")
@@ -16,6 +19,7 @@ for f in sorted((ROOT / "content").glob("*.md")):
     meta = dict(line.split(": ", 1) for line in head.splitlines())
     h = markdown.markdown(body, extensions=["tables", "sane_lists"])
     h = re.sub(r"==(.+?)==", r"<mark>\1</mark>", h)
+    h = re.sub(r"(RSL|study plan) (Art\. \d+)", lambda m: f'<a href="{LAW[m[1]]}">{m[1]} {m[2]}</a>', h)
     h = h.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     # Absätze mit EN:/DE: werden zu Textblöcken mit Kopierknopf
     h = re.sub(r"<p><em>(EN|DE):</em> (.*?)</p>", lambda m:

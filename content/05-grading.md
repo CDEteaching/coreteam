@@ -8,7 +8,7 @@ keywords: KI AI policy Plagiat plagiarism Noten bewerten Bewertungsraster ungen√
 
 - **Assessment grid:** Use a grid (essays, reflections, presentations) or the Teaching Assessment Tool (e.g. for ILIASexam). Both are in the [templates folder](#preparing).
 - **Written exams:** Report results within one month (RSL Art. 23).
-- **Grades in CTS:** By the beginning of calendar week 7 (autumn semester) or 37 (spring semester), so that students can graduate in the same semester.
+- **Grades in CTS:** Enter them in [CTS](https://www.ksl.unibe.ch/) by the beginning of calendar week 7 (autumn semester) or 37 (spring semester), so that students can graduate in the same semester.
 
 ## Suspected undisclosed AI use
 

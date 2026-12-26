@@ -31,6 +31,7 @@ Information, forms and more for all study programmes are on the [ILIAS overview 
 
 ### Good to know
 
+- **Course overview and timetable:** Current versions are on the [programme page](https://www.philnat.unibe.ch/studium/studienprogramme/bachelor_minor_nachhaltige_entwicklung/index_ger.html) (in German).
 - **Order:** M4 requires a passed M1 and is possible from the second year of study. M5 and M6 require a passed M4.
 - **M2 courses:** 3 to 7 ECTS each, not from the student's own major, and not all from the same discipline. The study directorate decides on exceptions.
 - **Compulsory:** M1, M4 and M5 or M6. M2 and M3 are compulsory optional modules.
@@ -49,6 +50,7 @@ Information, forms and more for all study programmes are on the [ILIAS overview 
 
 ### Good to know
 
+- **Course overview and timetable:** Current versions are on the [programme page](https://www.philnat.unibe.ch/studies/study_programs/masters_minor_in_sustainable_development/index_eng.html).
 - **Order:** Module A comes before B1 and C. B2 is possible at any time.
 - **B2:** Students agree their choice with the study directorate beforehand.
 
@@ -65,7 +67,8 @@ Information, forms and more for all study programmes are on the [ILIAS overview 
 ### Good to know
 
 - **Course overview:** The [Miro board](https://miro.com/app/board/uXjVG45Ndgk=/?share_link_id=139463839295) shows the mandatory and elective courses for first-year and second-year students in the weekly timetable. Use it for orientation, and look at it first if you have an idea for a new course.
-- **Admission:** Bachelor's degree with 60 ECTS in sustainable development or equivalent. Up to 30 additional ECTS can be required. Applicants go through an assessment and an interview.
+- **Published course overviews:** Current versions are on the [programme page](https://www.philnat.unibe.ch/studies/study_programs/masters_in_sustainability_transformations/index_eng.html).
+- **[Admission](https://www.cde.unibe.ch/studies/master_in_sustainability_transformations/application__admission/index_eng.html):** Bachelor's degree with 60 ECTS in sustainable development or equivalent. Up to 30 additional ECTS can be required. Applicants go through an assessment and an interview.
 - **Master's thesis:** usually starts in the third semester and is completed within 12 months. It ends with a 60-minute final examination.
 - **Places in courses:** students of this Master's programme come first, see [course places](#preparing).
 - **Internship:** can be credited with up to 10 ECTS after consultation with the study directorate.
