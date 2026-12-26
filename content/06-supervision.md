@@ -1,13 +1,13 @@
 title: I am supervising student work
 summary: Master's thesis, expenses, publishing
-keywords: Masterarbeit Betreuung Spesen Feldarbeit Verteidigung Schlussprüfung Zenodo publizieren
+keywords: Co-Supervisor Budget Feldbesuch Examinatorenliste Masterarbeit Betreuung Spesen Feldarbeit Verteidigung Schlussprüfung Zenodo publizieren
 ---
 
 ### Master's thesis
 
-- **Main supervisor:** must be on the examinator list on ILIAS and is the first examiner.
+- **Supervisor:** must be on the list of examiners approved by the Faculty (see ILIAS). The supervisor is responsible for the examination and is the first examiner. The supervisor is also responsible for the budget and field visits, even if a co-supervisor takes on these tasks.
 - **Second examiner:** is invited by the student, must also be on the list and cannot be the co-supervisor.
-- **Co-supervisor or resource person:** possible, not mandatory. Ask the study directorate who can co-supervise.
+- **Co-supervisor or resource person:** possible, not mandatory. Can take on tasks, but the responsibility stays with the supervisor. Ask the study directorate who can co-supervise.
 - **Final examination:** 60 minutes, with 35 to 40 minutes of public presentation and 20 to 25 minutes of questions. Students register at least four weeks in advance (study plan Art. 40).
 - **Fieldwork costs:** The CDE Master can contribute to fieldwork costs. Ask the study directorate for the current amounts.
 

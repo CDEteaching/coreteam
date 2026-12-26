@@ -66,6 +66,7 @@ Information, forms and more for all study programmes are on the [ILIAS overview 
 - **Course overview:** The [Miro board](https://miro.com/app/board/uXjVG45Ndgk=/?share_link_id=139463839295) shows the mandatory and elective courses for first-year and second-year students in the weekly timetable. Use it for orientation, and look at it first if you have an idea for a new course.
 - **Admission:** Bachelor's degree with 60 ECTS in sustainable development or equivalent. Up to 30 additional ECTS can be required. Applicants go through an assessment and an interview.
 - **Master's thesis:** usually starts in the third semester and is completed within 12 months. It ends with a 60-minute final examination.
+- **Places in courses:** students of this Master's programme come first, see [course places](#preparing).
 - **Internship:** can be credited with up to 10 ECTS after consultation with the study directorate.
 
 ## Rules for all programmes
