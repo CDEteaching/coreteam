@@ -1,9 +1,15 @@
 title: Texts for the info paper
 summary: Ready to copy, in English and German
-keywords: Infopapier Textbausteine KI Logo Nachteilsausgleich verspätete Abgaben
+keywords: Präsenz Anwesenheit Infopapier Textbausteine KI Logo Nachteilsausgleich verspätete Abgaben
 ---
 
 Copy these texts into every info paper.
+
+### Attendance
+
+*EN:* We expect students to attend at least 80% of course sessions. Our courses are designed around interactive and discussion-based learning formats, where your active participation is essential. In addition, we regularly invite practitioners and experts to share their perspectives. Consistent attendance and active participation will ensure that you can fully benefit from these insights and the overall learning experience.
+
+*DE:* Wir erwarten, dass Studierende an mindestens 80 % der Kurssitzungen teilnehmen. Unsere Kurse beruhen auf interaktiven und diskussionsbasierten Lernformaten, für die Ihre aktive Beteiligung zentral ist. Zudem laden wir regelmässig Fachpersonen aus Praxis und Wissenschaft ein, die ihre Sichtweisen einbringen. Wenn Sie regelmässig anwesend sind und sich aktiv beteiligen, profitieren Sie voll von diesen Einblicken und vom gesamten Lernangebot.
 
 ### Late submissions
 
