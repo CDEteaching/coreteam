@@ -5,7 +5,7 @@
    {"task": "Check your idea for a new course", "roles": ["lead"], "rules": ["planning/Idea for a new course"]},
    {"task": "Put together the teaching team at CDE", "what": "The team for the course is put together. The study coordination is consulted for budget reasons.", "row": "Who to involve: teaching team", "rules": ["planning/Teaching team"]},
    {"task": "Involve guest lecturers", "what": "Guest lecturers are chosen for the course. The study coordination is consulted for budget reasons.", "row": "Who to involve: guest lecturers", "rules": ["planning/Additional or external lecturers"]},
-   {"task": "Enter the course in CTS", "what": "The course is entered in CTS, with the information from the teaching secretariat's Excel file.", "row": "CTS entry", "rules": ["planning/Course entry"]},
+   {"task": "Enter the course in CTS", "what": "The lecturers fill in an Excel file, and the teaching secretariat enters the course in CTS.", "row": "CTS entry", "rules": ["planning/Course entry"]},
    {"task": "Set the assessment format and date", "what": "Format and date are set and aligned with the other courses.", "row": "Assessment format and date", "rules": ["planning/Assessment format and date", "exams/Two exam dates"]},
    {"task": "Plan the official UniBE evaluation", "row": "Plan official UniBE evaluation", "rules": ["planning/Evaluation"]}]},
   {"title": "Prepare the semester", "when": "Before the semester starts", "items": [

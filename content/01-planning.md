@@ -7,7 +7,7 @@ keywords: Excel Sekretariat Kurs planen neuer Kurs Kursidee Miro Kursübersicht 
 ## Required
 
 - **Idea for a new course:** First check the [Master Mono course overview](https://miro.com/app/board/uXjVG45Ndgk=/?share_link_id=139463839295) (Miro), then talk to the study directorate.
-- **Course entry:** Enter your course in CTS by **30 March** (autumn semester) or **30 September** (spring semester). The teaching secretariat sends lecturers an Excel file with the information required.
+- **Course entry:** The teaching secretariat sends lecturers an Excel file for the information required. Return it by **30 March** (autumn semester) or **30 September** (spring semester). The secretariat then enters the course in CTS.
 - **Teaching team:** Put it together in consultation with the study directorate.
 - **Additional or external lecturers:** Talk to the study directorate first, also about the current rates. Fees must be agreed in advance.
 - **Assessment format and date:** Check the [planning list](https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList) (UniBE login) first, so that they fit with other courses.

@@ -17,7 +17,7 @@ This matrix shows who does what when a course is planned, prepared and taught. C
 | **Term planning (start early enough)** | **A** |  |  |  |  |  |
 | Who to involve: teaching team, CDE staff (consult for budget reasons) | A/R |  |  |  |  | C |
 | Who to involve: guest lecturers (consult for budget reasons) | A/R | C | S |  |  | C |
-| CTS entry (deadlines: see [planning](#planning)) | A/R | C |  |  | R | C |
+| CTS entry (deadlines: see [planning](#planning)) | A | C |  |  | R | C |
 | Assessment format and date (consult the [assessment overview](https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList) to align with other courses) | A/R |  |  | I | R |  |
 | Plan official UniBE evaluation (check the evaluation plan). New courses are always evaluated, all others every second year. | A |  |  | R |  |  |
 | **Term preparation** |  |  |  |  |  |  |
