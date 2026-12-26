@@ -53,6 +53,22 @@ def rule(ref):
     return m[1].replace(" (see below)", ' (see <a href="#preparing">Preparing the semester</a>)')
 
 
+WHO = ["lead lecturer", "involved lecturers", "teaching assistant", "student assistant", "study administration", "study coordination"]
+join = lambda names: " and ".join(filter(None, [", ".join(names[:-1]), names[-1]]))
+
+
+def responsible(row, col):
+    """Kurzer Hinweis für alle, die eine Aufgabe nicht selbst ausführen: wer verantwortlich ist und wer sie ausführt."""
+    if "R" in row[col]:
+        return ""
+    lead = [w for w, x in zip(WHO, row[1:]) if "A" in x]
+    doing = [w for w, x in zip(WHO, row[1:]) if "R" in x and "A" not in x]
+    if "A" in row[col]:
+        return f"Carried out by: {join(doing)}."
+    both = any("A" in x and "R" in x for x in row[1:])
+    return f"Responsible: {join(lead)}" + (f"{', together with' if both else '. Carried out by:'} {join(doing)}" if doing else "") + "."
+
+
 used = set()
 
 
@@ -69,13 +85,17 @@ def roadmap(rid, column, name):
                 letter = hit[0][col]
                 if not letter:
                     continue
-                note = MEANS[letter]
+                note, who = MEANS[letter], responsible(hit[0], col)
             elif rid in it["roles"]:
-                letter, note = "R", ""
+                letter, note, who = "R", "", ""
             else:
                 continue
-            rules = "" if set(letter) <= set("CI/") else "".join(f"<p>{'<b>' + x.split('/', 1)[1] + ':</b> ' if len(it['rules']) > 1 else ''}{rule(x)}</p>" for x in it["rules"])
-            items += f'<li{" class=passive" if set(letter) <= set("CI/") else ""}><strong>{html.escape(it["task"])}</strong>{f"<em>{note}</em>" if note else ""}{rules}</li>'
+            passive = set(letter) <= set("CI/")
+            if passive and "what" not in it:
+                raise SystemExit(f"roadmap.json: «{it['task']}» braucht «what» (was gemacht wird).")
+            who = f'<p class="who">{who}{" " + html.escape(it["what"]) if passive else ""}</p>' if who else ""
+            rules = "" if passive else "".join(f"<p>{'<b>' + x.split('/', 1)[1] + ':</b> ' if len(it['rules']) > 1 else ''}{rule(x)}</p>" for x in it["rules"])
+            items += f'<li{" class=passive" if passive else ""}><strong>{html.escape(it["task"])}</strong>{f"<em>{note}</em>" if note else ""}{who}{rules}</li>'
         if items:
             out.append(f'<h3>{ph["title"]}</h3><p class="when">{ph["when"]}</p><ul class="steps">{items}</ul>')
     intro = re.search(rf"<summary>{re.escape(name)}</summary>\s*<p>(.*?)</p>", by_id["rasci"], flags=re.S)[1]
