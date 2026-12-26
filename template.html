@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching at CDE</title>
+<meta name="claude:search" content="Reference site for teaching staff at CDE: rules and practical information by situation, study programmes, RASCI matrix and info paper texts. People search in English or German and copy standard texts.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Rules and practical information for teaching staff at the Centre for Development and Environment.">
+<style>
+/* Farben, Schrift und Radien: CDE Design System (hell) und dessen dunkle Fassung */
+@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url({{roboto-400}}) format("woff2")}
+@font-face{font-family:Roboto;font-weight:700;font-display:swap;src:url({{roboto-700}}) format("woff2")}
+:root{color-scheme:light dark;--weiss:#fff;--tinte:#222322;--navy:#003a70;--oliv-dunkel:#5e7021;--bg:light-dark(#fff,#0f1722);--ink:light-dark(#222322,#edf0ec);--mut:light-dark(#6b685f,#9aa6b2);--line:light-dark(#d8d5ce,#3a4a5e);--soft:light-dark(#eef1e4,#182433);--link:light-dark(#003a70,#8fbce8);--akzent:light-dark(#869e2f,#a3bd45);--gruen:light-dark(#5e7021,#a3bd45);--hit:light-dark(#eef1e4,#27301a);--mark:light-dark(#ffe680,#665200)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+header>div,main,footer{padding-inline:max(16px,calc((100vw - 1080px)/2))}
+.marke{background:var(--weiss);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-block:18px 16px}.marke img{display:block;width:108px;height:auto}body:not(.start) .marke img{width:84px}
+.band{background:var(--oliv-dunkel);color:var(--weiss);padding-block:24px}
+.name{color:var(--tinte);text-decoration:none;font-size:20px;display:inline-flex;align-items:flex-end;min-height:44px}
+.lead{font-size:clamp(28px,4.4vw,46px);line-height:1.1;font-weight:400;margin:8px 0 22px;max-width:22ch;text-wrap:balance}
+body:not(.start) .lead{display:none}
+form{display:flex;max-width:760px}
+input{flex:1;font:inherit;font-size:18px;min-height:54px;padding:10px 16px;border:0;border-radius:4px;background:var(--weiss);color:var(--tinte)}
+input::placeholder{color:#6b685f}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}.band :focus-visible{outline-color:var(--weiss)}.marke :focus-visible{outline-color:var(--navy)}
+main{padding-block:32px 56px;min-height:55vh}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:8px 0 20px;outline:0}h1,h2{font-weight:400}h2{font-size:25px;line-height:1.2;margin:40px 0 12px}h3{font-size:19px;margin:28px 0 8px}
+a{color:var(--link);overflow-wrap:anywhere}
+.cols{display:grid;gap:36px}.cols h2{margin-top:0}
+.list{list-style:none;margin:0;padding:0;border-top:3px solid var(--akzent)}.list li{border-bottom:1px solid var(--line)}
+.list a{display:block;padding:14px 4px;color:var(--ink);text-decoration:none}.list a:hover strong{color:var(--gruen);text-decoration:underline}
+.list strong{display:block;font-size:19px;line-height:1.3}.list span{color:var(--mut);font-size:16px}
+.side p{margin:0 0 8px}.side{align-self:start}
+.back{display:inline-flex;align-items:center;min-height:44px}
+article>p,article>ul{max-width:74ch}article li{margin:8px 0}article ul{padding-left:22px}article li::marker{color:var(--akzent)}
+code{font:15px/1.5 "Fira Code",Consolas,ui-monospace,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit}
+.scroll{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}thead th{background:var(--navy);color:#fff;border-bottom:0}tbody tr:nth-child(odd){background:var(--soft)}
+#rasci table{min-width:760px}#rasci th:not(:first-child),#rasci td:not(:first-child){text-align:center}#rasci td.on{background:var(--hit);font-weight:700;box-shadow:inset 3px 0 var(--akzent),inset -3px 0 var(--akzent)}#rasci th.on{background:var(--oliv-dunkel)}#rasci tr.off{display:none}
+.roles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 4px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--gruen);border-radius:4px;background:transparent;color:var(--gruen);cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--oliv-dunkel);border-color:var(--oliv-dunkel);color:var(--weiss)}
+.copy{background:var(--soft);border-radius:4px;padding:12px 16px 14px;margin:10px 0;max-width:86ch}.copy div{display:flex;justify-content:space-between;align-items:center}.copy p{margin:8px 0 0}
+#results li a{padding:12px 4px}#results em{font-style:normal;background:var(--hit)}#count{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut);font-size:15px}
+@media(min-width:820px){.cols{grid-template-columns:7fr 4fr;gap:56px}}
+@media print{header form,.back,button,.roles{display:none}}
+</style>
+</head>
+<body class="start">
+<header>
+<div class="marke"><img src="{{logo}}" width="1073" height="1163" alt="University of Bern, CDE, Centre for Development and Environment"><a class="name" href="#home">Teaching at CDE</a></div>
+<div class="band">
+<p class="lead">Rules and practical information for teaching staff</p>
+<form role="search" id="f"><input id="q" type="search" autocomplete="off" aria-label="Search in English or German" placeholder="Search in English or German, e.g. late, krank, Spesen"></form></div>
+</header>
+<main>
+<section id="results" hidden><h1>Search results</h1><p id="count" role="status"></p><ul class="list" id="hits"></ul></section>
+<section id="home"><div class="cols">
+<div><h2>What are you working on?</h2><ul class="list">{{situations}}</ul></div>
+<div class="side"><h2>Look it up</h2><ul class="list">{{reference}}</ul>
+<h2 style="margin-top:36px">Internal</h2><p>You need a UniBE login.</p>
+<p><a href="https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList">Planning list</a>: courses, assessments, deadlines</p>
+<p><a href="https://unibe365.sharepoint.com/teams/cde-lehre.az">SharePoint and OneNote</a></p></div>
+</div></section>
+{{articles}}
+</main>
+<footer>Centre for Development and Environment (CDE), University of Bern. Points marked <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
+<script>{
+const $=i=>document.getElementById(i),q=$('q'),arts=[...document.querySelectorAll('article')];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// Suchindex: jede Zeile einer Seite ist ein Treffer
+const idx=arts.flatMap(a=>{const t=a.querySelector('h1').textContent,out=[{a,t,s:'',x:norm(t+' '+a.dataset.k),w:3}];let h='';
+ a.querySelectorAll('h2,h3,li,p,tr').forEach(e=>{if(/^H/.test(e.tagName)){h=e.textContent;out.push({a,t,s:h,e,x:norm(h),w:2});return}
+  if(e.closest('li')&&e.tagName=='P')return;const s=(e.tagName=='TR'?[...e.cells].map(c=>c.innerText||c.textContent).filter(Boolean).join(' · '):e.textContent).trim();if(s)out.push({a,t,s,e,x:norm(s+' '+h),w:1})});return out});
+const go=e=>{const id=(location.hash||'#home').slice(1),a=arts.find(x=>x.id==id);q.value='';$('results').hidden=true;$('home').hidden=!!a;arts.forEach(x=>x.hidden=x!=a);document.body.classList.toggle('start',!a);document.title=(a?a.querySelector('h1').textContent+' · ':'')+'Teaching at CDE';scrollTo(0,0);if(a&&e)a.querySelector('h1').focus({preventScroll:true})};
+const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hidden){$('results').hidden=true;const id=location.hash.slice(1),a=arts.find(x=>x.id==id);$('home').hidden=!!a;if(a)a.hidden=false}return}
+ const ws=v.split(/\s+/),seen={};const hits=idx.filter(i=>ws.every(w=>w.length<4?(' '+i.x.replace(/[^a-z0-9]+/g,' ')).includes(' '+w):i.x.includes(w))).sort((a,b)=>b.w-a.w).filter(i=>(seen[i.a.id]=(seen[i.a.id]||0)+1)<=4).slice(0,24);
+ $('home').hidden=true;arts.forEach(x=>x.hidden=true);$('results').hidden=false;
+ $('count').textContent=hits.length?hits.length+(hits.length==1?' result':' results'):'Nothing found. Try another word or ask the study directorate.';
+ $('hits').replaceChildren(...hits.map(i=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('strong'),s=document.createElement('span');a.href='#'+i.a.id;b.textContent=i.t;
+  let t=i.s;const n=norm(t),p=n.length==t.length?n.indexOf(ws[0]):-1;const from=p>90?p-70:0;if(p>=0){s.append((from?'… ':'')+t.slice(from,p));const m=document.createElement('em');m.textContent=t.slice(p,p+ws[0].length);s.append(m,t.slice(p+ws[0].length,from+230)+(t.length>from+230?' …':''))}else s.textContent=t.slice(0,200);
+  a.append(b,s);a.addEventListener('click',ev=>{ev.preventDefault();const same=location.hash==a.getAttribute('href');if(same)go(1);else{history.pushState(null,'',a.getAttribute('href'));go(1)}if(i.e)i.e.scrollIntoView({block:'center'})});li.append(a);return li}))};
+q.addEventListener('input',find);$('f').addEventListener('submit',e=>{e.preventDefault();find()});addEventListener('hashchange',go);addEventListener('popstate',go);
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(b){const p=b.closest('.copy').querySelector('p'),o=b.dataset.o||=b.textContent,c=p.cloneNode(true);c.querySelectorAll('a').forEach(a=>a.replaceWith(`${a.textContent} (${a.href})`));let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied':'Selected, press Ctrl+C';setTimeout(()=>b.textContent=o,2500)}});
+// RASCI: eigene Rolle wählen
+const tb=document.querySelector('#rasci table');if(tb){const rows=[...tb.rows],names=[...rows[0].cells].map(c=>c.textContent),box=document.createElement('div');box.className='roles';box.innerHTML='<span>Show the tasks of:</span>';let cur=0;
+ const show=n=>{cur=cur==n?0:n;box.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1==cur));rows.forEach((r,k)=>{const grp=k&&r.cells[0].querySelector('strong');[...r.cells].forEach((c,i)=>c.classList.toggle('on',i==cur&&i>0));r.classList.toggle('off',!!(cur&&k&&!grp&&!r.cells[cur].textContent.trim()))})};
+ names.slice(1).forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>show(i+1));box.append(b)});tb.closest('.scroll').before(box)}
+go();
+}</script>
+</body>
+</html>

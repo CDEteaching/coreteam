@@ -1,0 +1,41 @@
+"""Baut docs/index.html aus content/*.md und template.html.  Aufruf: pip install markdown && python build.py"""
+import base64, html, pathlib, re
+import markdown
+
+ROOT = pathlib.Path(__file__).parent
+FORBIDDEN = {r"\d{1,3}(\.\d{1,3}){3}": "IP-Adresse", r"(?i)\bpw\s*:|passwor[dt]\s*:": "Passwort",
+             r"\b\d{2}-\d{3}-\d{3}\b": "Matrikelnummer",
+             r"\bCHF\b|\bFr\.\s*\d": "Betrag"}
+pages = []
+for f in sorted((ROOT / "content").glob("*.md")):
+    raw = f.read_text(encoding="utf-8")
+    for pat, name in FORBIDDEN.items():
+        if re.search(pat, raw):
+            raise SystemExit(f"{f.name}: {name} gehört nicht auf eine öffentliche Seite.")
+    head, body = raw.split("\n---\n", 1)
+    meta = dict(line.split(": ", 1) for line in head.splitlines())
+    h = markdown.markdown(body, extensions=["tables", "sane_lists"])
+    h = re.sub(r"==(.+?)==", r"<mark>\1</mark>", h)
+    h = h.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
+    # Absätze mit EN:/DE: werden zu Textblöcken mit Kopierknopf
+    h = re.sub(r"<p><em>(EN|DE):</em> (.*?)</p>", lambda m:
+        f'<div class="copy" lang="{m[1].lower()}"><div><b>{"English" if m[1]=="EN" else "Deutsch"}</b>'
+        f'<button type="button" class="cp">{"Copy text" if m[1]=="EN" else "Text kopieren"}</button></div><p>{m[2]}</p></div>', h, flags=re.S)
+    pages.append({"id": f.stem.split("-", 1)[1], "html": h, **meta})
+
+e = html.escape
+sections = "\n".join(
+    f'<article id="{p["id"]}" data-k="{e(p["keywords"])}" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">{e(p["title"])}</h1>{p["html"]}</article>'
+    for p in pages)
+card = lambda p: f'<li><a href="#{p["id"]}"><strong>{e(p["title"])}</strong><span>{e(p["summary"])}</span></a></li>'
+t = (ROOT / "template.html").read_text(encoding="utf-8")
+out = (t.replace("{{situations}}", "".join(map(card, pages[:7]))).replace("{{reference}}", "".join(map(card, pages[7:])))
+        .replace("{{articles}}", sections))
+# Logo und Schrift direkt einbetten, damit die Seite nichts von fremden Servern lädt
+for key, name, mime in [("logo", "cde-logo-en.png", "image/png"), ("roboto-400", "roboto-latin-400-normal.woff2", "font/woff2"),
+                        ("roboto-700", "roboto-latin-700-normal.woff2", "font/woff2")]:
+    out = out.replace("{{%s}}" % key, f"data:{mime};base64," + base64.b64encode((ROOT / "assets" / name).read_bytes()).decode())
+(ROOT / "docs").mkdir(exist_ok=True)
+(ROOT / "docs/index.html").write_text(out, encoding="utf-8")
+(ROOT / "docs/.nojekyll").touch()
+print(f"{len(pages)} Seiten, {len(out)//1024} KB")
