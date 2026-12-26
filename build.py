@@ -21,6 +21,17 @@ for f in sorted((ROOT / "content").glob("*.md")):
     h = re.sub(r"<p><em>(EN|DE):</em> (.*?)</p>", lambda m:
         f'<div class="copy" lang="{m[1].lower()}"><div><b>{"English" if m[1]=="EN" else "Deutsch"}</b>'
         f'<button type="button" class="cp">{"Copy text" if m[1]=="EN" else "Text kopieren"}</button></div><p>{m[2]}</p></div>', h, flags=re.S)
+    # Listen aus «Stichwort: Text» werden zu Zeilen ohne Aufzählungszeichen, der Block nach «Required» wird hervorgehoben
+    def rows(m):
+        items = re.findall(r"<li>(.*?)</li>", m[1], flags=re.S)
+        parts = [re.match(r"\s*(?:<p>)?<strong>(.*?):</strong>\s*(.*?)(?:</p>)?\s*$", i, flags=re.S) for i in items]
+        if not all(parts):
+            return m[0]
+        return '<dl class="rows">' + "".join(f"<div><dt>{p[1]}</dt><dd>{p[2]}</dd></div>" for p in parts) + "</dl>"
+    h = re.sub(r"<ul>(.*?)</ul>", rows, h, flags=re.S)
+    h = re.sub(r'(<h2>Required</h2>\s*<dl.*?</dl>)', r'<section class="req">\1</section>', h, flags=re.S)
+    if f.stem.endswith("rasci"):  # Rollenbeschreibungen einklappen
+        h = re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h[23]>|$)", r"<details><summary>\1</summary>\2</details>", h, flags=re.S)
     pages.append({"id": f.stem.split("-", 1)[1], "html": h, **meta})
 
 e = html.escape

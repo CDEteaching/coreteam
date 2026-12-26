@@ -3,7 +3,7 @@ summary: ILIAS, Miro, software, teaching tips
 keywords: Werkzeug Software Lizenz Didaktik Umfrage Statistik
 ---
 
-- **ILIAS:** slides, podcasts, submissions
+- **ILIAS:** Slides, podcasts, submissions
 - **[Miro](https://miro.com/contact/education/?ref=Educator):** online whiteboard, free education licence
 - **[Mentimeter](https://www.menti.unibe.ch/ueber_mentimeter/wie_erhalte_ich_zugriff/index_ger.html):** quizzes, sign in with your UniBE account
 - **Camtasia, MAXQDA:** [UniBE software shop](https://www.softwareshop.unibe.ch/). For statistics we recommend R to students.

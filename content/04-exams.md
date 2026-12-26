@@ -3,8 +3,13 @@ summary: Withdrawal, second date, access arrangements
 keywords: Prüfung Abmeldung Prüfungstermin zweiter Termin Nachteilsausgleich verpasst krank
 ---
 
-- **Required:** Students can withdraw without giving a reason up to 14 days before the exam. After that they need a valid reason, such as illness, accident, pregnancy, military service or the death of a close person (RSL Art. 32).
+## Required
+
+- **Withdrawal:** Students can withdraw without giving a reason up to 14 days before the exam. After that they need a valid reason, such as illness, accident, pregnancy, military service or the death of a close person (RSL Art. 32).
+- **Two exam dates:** CDE offers two dates, not the three shown in CTS. Students take the first one. Using the second date as a first attempt requires a justified request to the study directorate.
+
+## Other cases
+
 - **Missed exam or late withdrawal:** Forward the case to the study directorate, which decides.
-- **Required:** CDE offers two exam dates, not the three shown in CTS. Students take the first one. Using the second date as a first attempt requires a justified request to the study directorate.
 - **Second date failed:** There is no further attempt in the same semester. The next one is when the course is offered again.
 - **Access arrangements:** Refer students to the study directorate. The dates are in the [info paper texts](#infopaper).

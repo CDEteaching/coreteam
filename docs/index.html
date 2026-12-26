@@ -37,6 +37,9 @@ a{color:var(--link);overflow-wrap:anywhere}
 .back{display:inline-flex;align-items:center;min-height:44px}
 article>p,article>ul{max-width:74ch}article li{margin:8px 0}article ul{padding-left:22px}article li::marker{color:var(--akzent)}
 code{font:15px/1.5 "Fira Code",Consolas,ui-monospace,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.rows{margin:0;max-width:900px}.rows>div{padding:12px 0;border-bottom:1px solid var(--line)}.rows>div:last-child{border-bottom:0}.rows dt{font-weight:700}.rows dd{margin:2px 0 0}
+.req{background:var(--soft);border-left:4px solid var(--akzent);border-radius:4px;padding:16px 20px 6px;margin:0 0 36px;max-width:940px}.req h2{font-size:16px;font-weight:700;color:var(--gruen);margin:0 0 2px}
+details{border-bottom:1px solid var(--line);max-width:900px}summary{cursor:pointer;padding:12px 0;font-weight:700}
 mark{background:var(--mark);color:inherit}
 .scroll{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}thead th{background:var(--navy);color:#fff;border-bottom:0}tbody tr:nth-child(odd){background:var(--soft)}
 #rasci table{min-width:760px}#rasci th:not(:first-child),#rasci td:not(:first-child){text-align:center}#rasci td.on{background:var(--hit);font-weight:700;box-shadow:inset 3px 0 var(--akzent),inset -3px 0 var(--akzent)}#rasci th.on{background:var(--oliv-dunkel)}#rasci tr.off{display:none}
@@ -45,7 +48,7 @@ button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 1
 .copy{background:var(--soft);border-radius:4px;padding:12px 16px 14px;margin:10px 0;max-width:86ch}.copy div{display:flex;justify-content:space-between;align-items:center}.copy p{margin:8px 0 0}
 #results li a{padding:12px 4px}#results em{font-style:normal;background:var(--hit)}#count{color:var(--mut)}
 footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut);font-size:15px}
-@media(min-width:820px){.cols{grid-template-columns:7fr 4fr;gap:56px}}
+@media(min-width:820px){.rows>div{display:grid;grid-template-columns:230px 1fr;gap:24px}.rows dd{margin:0}.cols{grid-template-columns:7fr 4fr;gap:56px}}
 @media print{header form,.back,button,.roles{display:none}}
 </style>
 </head>
@@ -66,70 +69,34 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <p><a href="https://ilias.unibe.ch/go/crs/900306">ILIAS overview</a>: information and forms for all study programmes</p>
 <p><a href="https://unibe365.sharepoint.com/teams/cde-lehre.az">SharePoint and OneNote</a></p></div>
 </div></section>
-<article id="planning" data-k="Kurs planen neuer Kurs Kursidee Miro Kursübersicht KSL CTS Gastdozierende Honorar Lehrauftrag Evaluation Zwischenevaluation Schlussevaluation TAN QR Frist Termin Eingabefrist deadline" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am planning a course</h1><ul>
-<li><strong>Required, idea for a new course:</strong> First look at the <a href="https://miro.com/app/board/uXjVG45Ndgk=/?share_link_id=139463839295">Master Mono course overview</a> (Miro). It shows which mandatory and elective courses already exist and when they take place. Then talk to the study directorate.</li>
-<li><strong>Required:</strong> Enter your course in CTS by <strong>30 March</strong> for the autumn semester and by <strong>30 September</strong> for the spring semester.</li>
-<li><strong>Required:</strong> Talk to the study directorate before you involve additional or external lecturers. Fees must be agreed in advance. The study directorate tells you the current rates.</li>
-<li><strong>Required:</strong> Check the <a href="https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList">planning list</a> (UniBE login) before you set the assessment format and date, so that they fit with other courses.</li>
-</ul>
-<h3>Evaluation</h3>
-<ul>
-<li><strong>Required:</strong> New courses are always evaluated, all others every second year. Check in CTS that your course is registered for evaluation.</li>
-<li><strong>Required:</strong> Forward the final evaluation report to the study directorate: studienleitungne.cde@unibe.ch</li>
-<li><strong>Closing date:</strong> By default, the survey closes three days after the second-to-last session. You can set a different date.</li>
-<li><strong>Interim evaluation:</strong> possible during the semester, to improve a running course.</li>
-<li><strong>Teaching teams:</strong> You can be evaluated together as a team.</li>
-<li><strong>Personal links (TAN survey):</strong> Students receive the link directly by email. Use this only in rare cases, for example if a guest lecturer cannot be expected to show the QR code.</li>
-<li>More information: <a href="https://www.unibe.ch/studies/tools_and_work_aids/for_lecturers/lehrveranstaltungsevaluation/final_evaluations/index_eng.html">course evaluation at the University of Bern</a></li>
-</ul></article>
-<article id="preparing" data-k="Raum Raumzuteilung room Anmeldung Anmeldefenster Platzbeschränkung Priorität SEMP Austausch mobility Semester vorbereiten Infopapier Vorlagen Ablage Server Rollen" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am preparing the semester</h1><ul>
-<li><strong>Required, before the semester starts:</strong> Check in CTS which room your course has been given. Room requests cannot always be met. Update the info paper if necessary.</li>
-<li><strong>Required, before the first session:</strong> Check in CTS how many students have registered, whether registration needs to be closed, and who has priority if places are limited (see below).</li>
-<li><strong>Required:</strong> Upload the info paper to ILIAS in the first week of the semester at the latest. Use the template.</li>
-<li><strong>Required:</strong> Copy the <a href="#infopaper">standard texts</a> into every info paper.</li>
-</ul>
-<h3>Course places in the Master Sustainability Transformations</h3>
+<article id="planning" data-k="Kurs planen neuer Kurs Kursidee Miro Kursübersicht KSL CTS Gastdozierende Honorar Lehrauftrag Evaluation Zwischenevaluation Schlussevaluation TAN QR Frist Termin Eingabefrist deadline" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am planning a course</h1><section class="req"><h2>Required</h2>
+<dl class="rows"><div><dt>Idea for a new course</dt><dd>First check the <a href="https://miro.com/app/board/uXjVG45Ndgk=/?share_link_id=139463839295">Master Mono course overview</a> (Miro), then talk to the study directorate.</dd></div><div><dt>Course entry</dt><dd>Enter your course in CTS by <strong>30 March</strong> (autumn semester) or <strong>30 September</strong> (spring semester).</dd></div><div><dt>Additional or external lecturers</dt><dd>Talk to the study directorate first, also about the current rates. Fees must be agreed in advance.</dd></div><div><dt>Assessment format and date</dt><dd>Check the <a href="https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList">planning list</a> (UniBE login) first, so that they fit with other courses.</dd></div><div><dt>Evaluation</dt><dd>New courses are always evaluated, all others every second year. Check in CTS that your course is registered. Forward the final report to studienleitungne.cde@unibe.ch.</dd></div></dl></section>
+<h2>More on evaluation</h2>
+<dl class="rows"><div><dt>Closing date</dt><dd>By default three days after the second-to-last session. You can change it.</dd></div><div><dt>Interim evaluation</dt><dd>Possible during the semester, to improve a running course.</dd></div><div><dt>Teaching teams</dt><dd>Can be evaluated together.</dd></div><div><dt>TAN survey</dt><dd>Sends each student a personal link. Only for rare cases, for example if a guest lecturer cannot be expected to show the QR code.</dd></div></dl>
+<p><a href="https://www.unibe.ch/studies/tools_and_work_aids/for_lecturers/lehrveranstaltungsevaluation/final_evaluations/index_eng.html">Course evaluation at the University of Bern</a></p></article>
+<article id="preparing" data-k="Raum Raumzuteilung room Anmeldung Anmeldefenster Platzbeschränkung Priorität SEMP Austausch mobility Semester vorbereiten Infopapier Vorlagen Ablage Server Rollen" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am preparing the semester</h1><section class="req"><h2>Required</h2>
+<dl class="rows"><div><dt>Room</dt><dd>Before the semester starts, check in CTS which room you have been given. Room requests cannot always be met. Update the info paper if necessary.</dd></div><div><dt>Registrations</dt><dd>Before the first session, check in CTS how many students have registered, whether registration needs to be closed, and who has priority if places are limited (see below).</dd></div><div><dt>Info paper</dt><dd>Use the template, copy in the <a href="#infopaper">standard texts</a>, and upload it to ILIAS in the first week of the semester at the latest.</dd></div></dl></section>
+<h2>Course places in the Master Sustainability Transformations</h2>
 <p>If places are limited, they are allocated in this order. The <a href="https://www.cde.unibe.ch/studies/master_in_sustainability_transformations/mobility/index_eng.html">mobility page</a> shows which courses are open to incoming exchange students (SEMP). You can use this text to answer requests from other programmes:</p>
 <div class="copy" lang="en"><div><b>English</b><button type="button" class="cp">Copy text</button></div><p>Places in our courses are allocated according to the following priority order: (1) Students enrolled in the Master's Programme in Sustainability Transformations, (2) Students enrolled in the Master Minor in Sustainable Development, (3) Incoming SEMP exchange students affiliated with the Master's Programme in Sustainability Transformations, (4) Other students. For this reason, admission to individual courses depends on the number of available places.</p></div>
-<h3>Who does what</h3>
-<ul>
-<li><strong>Coordinating lecturer:</strong> leads the course, aligns content, learning outcomes and assessment, and is the contact for the study coordination.</li>
-<li><strong>Involved lecturers:</strong> teach their parts, supervise and assess student work.</li>
-<li><strong>Teaching assistant:</strong> runs ILIAS, submissions and communication with students.</li>
-<li><strong>Student assistant:</strong> helps with materials, uploads and data.</li>
-<li><strong>Study administration:</strong> handles registration, CTS data and grade records.</li>
-<li><strong>Study coordination:</strong> advises on regulations, assessment and didactics, and oversees quality.</li>
-</ul>
-<p>See the <a href="#rasci">RASCI matrix</a> for all tasks.</p>
-<h3>Where to find files</h3>
+<h2>Roles</h2>
+<p>Who does what in a course is in the <a href="#rasci">RASCI matrix</a>.</p>
+<h2>Where to find files</h2>
 <p>These folders are on the CDE teaching server. You need access to the university network.</p>
-<ul>
-<li>Templates: <code>\education\03_Studienprogramme_NE\08_Vorlagen_Lehre</code></li>
-<li>Bachelor: <code>\education\03_Studienprogramme_NE\01_BSc_Mi_NE_CDE</code></li>
-<li>Master: <code>\education\03_Studienprogramme_NE\00_Master SusTrafo</code></li>
-<li>Course overviews: <code>\education\03_Studienprogramme_NE\03_Studienleitung\Veranstaltungsangebot</code></li>
-<li><a href="https://ilias.unibe.ch/go/wiki/wpage_15167_2572718">Manual for the digital reserve shelf (DigiSem)</a></li>
-</ul></article>
-<article id="absence" data-k="abwesend krank Arztzeugnis verspätet Abgabe Nachfrist Präsenz Anwesenheit Verlängerung sick" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">Someone is absent or submits late</h1><ul>
-<li><strong>Attendance:</strong> We expect students to attend at least 80% of course sessions. Put the <a href="#infopaper">attendance text</a> into your info paper.</li>
-<li><strong>Required, late without a documented reason:</strong> Set the ILIAS deadline to 23:55. Accept submissions for another 24 hours with a deduction of 0.5. After that, the grade is 1.</li>
-<li><strong>Late with advance notice:</strong> The responsible lecturers decide. We expect students to contact you before the deadline and to suggest a solution.</li>
-<li><strong>Master's thesis:</strong> There is no 24-hour extension. A missed deadline means grade 1 (RSL Art. 29).</li>
-</ul></article>
-<article id="exams" data-k="Prüfung Abmeldung Prüfungstermin zweiter Termin Nachteilsausgleich verpasst krank" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am running an exam</h1><ul>
-<li><strong>Required:</strong> Students can withdraw without giving a reason up to 14 days before the exam. After that they need a valid reason, such as illness, accident, pregnancy, military service or the death of a close person (RSL Art. 32).</li>
-<li><strong>Missed exam or late withdrawal:</strong> Forward the case to the study directorate, which decides.</li>
-<li><strong>Required:</strong> CDE offers two exam dates, not the three shown in CTS. Students take the first one. Using the second date as a first attempt requires a justified request to the study directorate.</li>
-<li><strong>Second date failed:</strong> There is no further attempt in the same semester. The next one is when the course is offered again.</li>
-<li><strong>Access arrangements:</strong> Refer students to the study directorate. The dates are in the <a href="#infopaper">info paper texts</a>.</li>
-</ul></article>
-<article id="grading" data-k="KI AI policy Plagiat plagiarism Noten bewerten Bewertungsraster ungenügend Kompensation Wiederholung zweiter Versuch KSL Frist" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am grading</h1><ul>
-<li><strong>Required:</strong> Use an assessment grid (essays, reflections, presentations) or the Teaching Assessment Tool (e.g. for ILIASexam). Both are in the <a href="#preparing">templates folder</a>.</li>
-<li><strong>Required:</strong> Report results of written exams within one month (RSL Art. 23).</li>
-<li><strong>Required:</strong> Grades must be in CTS by the beginning of calendar week 7 (autumn semester) or 37 (spring semester), so that students can graduate in the same semester.</li>
-<li><strong>Suspected undisclosed AI use:</strong> Follow the <a href="https://ilias.unibe.ch/go/file/3782715/download">CDE AI policy</a>. You can ask for an oral defence within 4 weeks of submission.</li>
-</ul>
-<h3>Failed assessments</h3>
+<dl class="rows"><div><dt>Templates</dt><dd><code>\education\03_Studienprogramme_NE\08_Vorlagen_Lehre</code></dd></div><div><dt>Bachelor</dt><dd><code>\education\03_Studienprogramme_NE\01_BSc_Mi_NE_CDE</code></dd></div><div><dt>Master</dt><dd><code>\education\03_Studienprogramme_NE\00_Master SusTrafo</code></dd></div><div><dt>Course overviews</dt><dd><code>\education\03_Studienprogramme_NE\03_Studienleitung\Veranstaltungsangebot</code></dd></div><div><dt>Digital reserve shelf</dt><dd><a href="https://ilias.unibe.ch/go/wiki/wpage_15167_2572718">DigiSem manual</a></dd></div></dl></article>
+<article id="absence" data-k="abwesend krank Arztzeugnis verspätet Abgabe Nachfrist Präsenz Anwesenheit Verlängerung sick" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">Someone is absent or submits late</h1><section class="req"><h2>Required</h2>
+<dl class="rows"><div><dt>Late without a documented reason</dt><dd>Set the ILIAS deadline to 23:55. Accept submissions for another 24 hours with a deduction of 0.5. After that, the grade is 1.</dd></div></dl></section>
+<h2>Other cases</h2>
+<dl class="rows"><div><dt>Attendance</dt><dd>We expect students to attend at least 80% of course sessions. Put the <a href="#infopaper">attendance text</a> into your info paper.</dd></div><div><dt>Late with advance notice</dt><dd>The responsible lecturers decide. We expect students to contact you before the deadline and to suggest a solution.</dd></div><div><dt>Master's thesis</dt><dd>There is no 24-hour extension. A missed deadline means grade 1 (RSL Art. 29).</dd></div></dl></article>
+<article id="exams" data-k="Prüfung Abmeldung Prüfungstermin zweiter Termin Nachteilsausgleich verpasst krank" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am running an exam</h1><section class="req"><h2>Required</h2>
+<dl class="rows"><div><dt>Withdrawal</dt><dd>Students can withdraw without giving a reason up to 14 days before the exam. After that they need a valid reason, such as illness, accident, pregnancy, military service or the death of a close person (RSL Art. 32).</dd></div><div><dt>Two exam dates</dt><dd>CDE offers two dates, not the three shown in CTS. Students take the first one. Using the second date as a first attempt requires a justified request to the study directorate.</dd></div></dl></section>
+<h2>Other cases</h2>
+<dl class="rows"><div><dt>Missed exam or late withdrawal</dt><dd>Forward the case to the study directorate, which decides.</dd></div><div><dt>Second date failed</dt><dd>There is no further attempt in the same semester. The next one is when the course is offered again.</dd></div><div><dt>Access arrangements</dt><dd>Refer students to the study directorate. The dates are in the <a href="#infopaper">info paper texts</a>.</dd></div></dl></article>
+<article id="grading" data-k="KI AI policy Plagiat plagiarism Noten bewerten Bewertungsraster ungenügend Kompensation Wiederholung zweiter Versuch KSL Frist" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am grading</h1><section class="req"><h2>Required</h2>
+<dl class="rows"><div><dt>Assessment grid</dt><dd>Use a grid (essays, reflections, presentations) or the Teaching Assessment Tool (e.g. for ILIASexam). Both are in the <a href="#preparing">templates folder</a>.</dd></div><div><dt>Written exams</dt><dd>Report results within one month (RSL Art. 23).</dd></div><div><dt>Grades in CTS</dt><dd>By the beginning of calendar week 7 (autumn semester) or 37 (spring semester), so that students can graduate in the same semester.</dd></div></dl></section>
+<h2>Suspected undisclosed AI use</h2>
+<p>Follow the <a href="https://ilias.unibe.ch/go/file/3782715/download">CDE AI policy</a>. You can ask for an oral defence within 4 weeks of submission.</p>
+<h2>Failed assessments</h2>
 <p>A failed assessment can be retaken once. In some modules an insufficient grade can also be compensated if the module average is at least 4.0. Ungraded assessments cannot be compensated (RSL Art. 38, study plan Art. 11).</p>
 <div class="scroll"><table>
 <thead>
@@ -158,30 +125,13 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 </tbody>
 </table></div>
 <p>Compulsory modules and the Master's thesis cannot be compensated. Contact the study directorate if a student fails for the second time.</p></article>
-<article id="supervision" data-k="Co-Supervisor Budget Feldbesuch Examinatorenliste Masterarbeit Betreuung Spesen Feldarbeit Verteidigung Schlussprüfung Zenodo publizieren" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am supervising student work</h1><h3>Master's thesis</h3>
-<ul>
-<li><strong>Supervisor:</strong> must be on the list of examiners approved by the Faculty (see ILIAS). The supervisor is responsible for the examination and is the first examiner. The supervisor is also responsible for the budget and field visits, even if a co-supervisor takes on these tasks.</li>
-<li><strong>Second examiner:</strong> is invited by the student, must also be on the list and cannot be the co-supervisor.</li>
-<li><strong>Co-supervisor or resource person:</strong> possible, not mandatory. Can take on tasks, but the responsibility stays with the supervisor. Ask the study directorate who can co-supervise.</li>
-<li><strong>Final examination:</strong> 60 minutes, with 35 to 40 minutes of public presentation and 20 to 25 minutes of questions. Students register at least four weeks in advance (study plan Art. 40).</li>
-<li><strong>Fieldwork costs:</strong> The CDE Master can contribute to fieldwork costs. Ask the study directorate for the current amounts.</li>
-</ul>
-<h3>All student work</h3>
-<ul>
-<li><strong>Who supervises which topics:</strong> see the list on <a href="https://unibe365.sharepoint.com/teams/cde-lehre.az">SharePoint</a> (UniBE login).</li>
-<li><strong>Expenses:</strong> Only what was approved in advance in a budget is reimbursed. Public transport with Half Fare Travelcard, starting in Bern. There are limits for gifts to interview partners and for survey incentives. Ask the study directorate before you plan them.</li>
-<li><strong>Publishing good work:</strong> Ask the study directorate first. You also need the consent of the students and the responsible lecturer. The teaching secretariat then puts the PDF on Zenodo. <a href="https://www.cde.unibe.ch/studies/minor_programmes/student_works/index_eng.html">Published examples</a></li>
-</ul></article>
-<article id="tools" data-k="Werkzeug Software Lizenz Didaktik Umfrage Statistik" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am looking for a tool or teaching support</h1><ul>
-<li><strong>ILIAS:</strong> slides, podcasts, submissions</li>
-<li><strong><a href="https://miro.com/contact/education/?ref=Educator">Miro</a>:</strong> online whiteboard, free education licence</li>
-<li><strong><a href="https://www.menti.unibe.ch/ueber_mentimeter/wie_erhalte_ich_zugriff/index_ger.html">Mentimeter</a>:</strong> quizzes, sign in with your UniBE account</li>
-<li><strong>Camtasia, MAXQDA:</strong> <a href="https://www.softwareshop.unibe.ch/">UniBE software shop</a>. For statistics we recommend R to students.</li>
-<li><strong>Unipark:</strong> surveys, contact the study directorate</li>
-<li><strong>GitHub and Zenodo (CDE accounts):</strong> contact the study directorate</li>
-<li><strong>Teaching tips:</strong> <code>\education\03_Studienprogramme_NE\09_Hochschuldidaktik_Tipps_Unterlagen</code></li>
-<li><strong>Competence Management Tool (Master Sustainability Transformations):</strong> Students assess their own sustainability competences. It is not graded, and results are private. We recommend it at the start of the programme and after each semester.</li>
-</ul></article>
+<article id="supervision" data-k="Co-Supervisor Budget Feldbesuch Examinatorenliste Masterarbeit Betreuung Spesen Feldarbeit Verteidigung Schlussprüfung Zenodo publizieren" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am supervising student work</h1><section class="req"><h2>Required</h2>
+<dl class="rows"><div><dt>Supervisor</dt><dd>Must be on the list of examiners approved by the Faculty (see ILIAS). Is the first examiner and responsible for the examination, the budget and field visits, even if a co-supervisor takes on tasks.</dd></div><div><dt>Second examiner</dt><dd>Is invited by the student, must also be on the list and cannot be the co-supervisor.</dd></div><div><dt>Final examination</dt><dd>Students register at least four weeks in advance (study plan Art. 40).</dd></div><div><dt>Expenses</dt><dd>Only what was approved in advance in a budget is reimbursed.</dd></div><div><dt>Publishing student work</dt><dd>Ask the study directorate first. You also need the consent of the students and the responsible lecturer.</dd></div></dl></section>
+<h2>Master's thesis</h2>
+<dl class="rows"><div><dt>Co-supervisor or resource person</dt><dd>Possible, not mandatory. Ask the study directorate who can co-supervise.</dd></div><div><dt>Final examination</dt><dd>60 minutes: 35 to 40 minutes of public presentation, 20 to 25 minutes of questions.</dd></div><div><dt>Fieldwork costs</dt><dd>The CDE Master can contribute. Ask the study directorate for the current amounts.</dd></div></dl>
+<h2>All student work</h2>
+<dl class="rows"><div><dt>Who supervises which topics</dt><dd>See the list on <a href="https://unibe365.sharepoint.com/teams/cde-lehre.az">SharePoint</a> (UniBE login).</dd></div><div><dt>Travel and gifts</dt><dd>Public transport with Half Fare Travelcard, starting in Bern. There are limits for gifts to interview partners and for survey incentives. Ask the study directorate before you plan them.</dd></div><div><dt>Zenodo</dt><dd>The teaching secretariat puts the PDF online. <a href="https://www.cde.unibe.ch/studies/minor_programmes/student_works/index_eng.html">Published examples</a></dd></div></dl></article>
+<article id="tools" data-k="Werkzeug Software Lizenz Didaktik Umfrage Statistik" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">I am looking for a tool or teaching support</h1><dl class="rows"><div><dt>ILIAS</dt><dd>Slides, podcasts, submissions</dd></div><div><dt><a href="https://miro.com/contact/education/?ref=Educator">Miro</a></dt><dd>online whiteboard, free education licence</dd></div><div><dt><a href="https://www.menti.unibe.ch/ueber_mentimeter/wie_erhalte_ich_zugriff/index_ger.html">Mentimeter</a></dt><dd>quizzes, sign in with your UniBE account</dd></div><div><dt>Camtasia, MAXQDA</dt><dd><a href="https://www.softwareshop.unibe.ch/">UniBE software shop</a>. For statistics we recommend R to students.</dd></div><div><dt>Unipark</dt><dd>surveys, contact the study directorate</dd></div><div><dt>GitHub and Zenodo (CDE accounts)</dt><dd>contact the study directorate</dd></div><div><dt>Teaching tips</dt><dd><code>\education\03_Studienprogramme_NE\09_Hochschuldidaktik_Tipps_Unterlagen</code></dd></div><div><dt>Competence Management Tool (Master Sustainability Transformations)</dt><dd>Students assess their own sustainability competences. It is not graded, and results are private. We recommend it at the start of the programme and after each semester.</dd></div></dl></article>
 <article id="infopaper" data-k="Präsenz Anwesenheit Infopapier Textbausteine KI Logo Nachteilsausgleich verspätete Abgaben" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">Texts for the info paper</h1><p>Copy these texts into every info paper.</p>
 <h3>Attendance</h3>
 <div class="copy" lang="en"><div><b>English</b><button type="button" class="cp">Copy text</button></div><p>We expect students to attend at least 80% of course sessions. Our courses are designed around interactive and discussion-based learning formats, where your active participation is essential. In addition, we regularly invite practitioners and experts to share their perspectives. Consistent attendance and active participation will ensure that you can fully benefit from these insights and the overall learning experience.</p></div>
@@ -293,11 +243,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 </tbody>
 </table></div>
 <h3>Good to know</h3>
-<ul>
-<li><strong>Order:</strong> M4 requires a passed M1 and is possible from the second year of study. M5 and M6 require a passed M4.</li>
-<li><strong>M2 courses:</strong> 3 to 7 ECTS each, not from the student's own major, and not all from the same discipline. The study directorate decides on exceptions.</li>
-<li><strong>Compulsory:</strong> M1, M4 and M5 or M6. M2 and M3 are compulsory optional modules.</li>
-</ul>
+<dl class="rows"><div><dt>Order</dt><dd>M4 requires a passed M1 and is possible from the second year of study. M5 and M6 require a passed M4.</dd></div><div><dt>M2 courses</dt><dd>3 to 7 ECTS each, not from the student's own major, and not all from the same discipline. The study directorate decides on exceptions.</dd></div><div><dt>Compulsory</dt><dd>M1, M4 and M5 or M6. M2 and M3 are compulsory optional modules.</dd></div></dl>
 <h2>Master Minor (30 ECTS)</h2>
 <h3>Modules and ECTS</h3>
 <div class="scroll"><table>
@@ -337,10 +283,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 </tbody>
 </table></div>
 <h3>Good to know</h3>
-<ul>
-<li><strong>Order:</strong> Module A comes before B1 and C. B2 is possible at any time.</li>
-<li><strong>B2:</strong> Students agree their choice with the study directorate beforehand.</li>
-</ul>
+<dl class="rows"><div><dt>Order</dt><dd>Module A comes before B1 and C. B2 is possible at any time.</dd></div><div><dt>B2</dt><dd>Students agree their choice with the study directorate beforehand.</dd></div></dl>
 <h2>Master Sustainability Transformations (Mono, 120 ECTS)</h2>
 <h3>Modules and ECTS</h3>
 <div class="scroll"><table>
@@ -370,29 +313,11 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 </tbody>
 </table></div>
 <h3>Good to know</h3>
-<ul>
-<li><strong>Course overview:</strong> The <a href="https://miro.com/app/board/uXjVG45Ndgk=/?share_link_id=139463839295">Miro board</a> shows the mandatory and elective courses for first-year and second-year students in the weekly timetable. Use it for orientation, and look at it first if you have an idea for a new course.</li>
-<li><strong>Admission:</strong> Bachelor's degree with 60 ECTS in sustainable development or equivalent. Up to 30 additional ECTS can be required. Applicants go through an assessment and an interview.</li>
-<li><strong>Master's thesis:</strong> usually starts in the third semester and is completed within 12 months. It ends with a 60-minute final examination.</li>
-<li><strong>Places in courses:</strong> students of this Master's programme come first, see <a href="#preparing">course places</a>.</li>
-<li><strong>Internship:</strong> can be credited with up to 10 ECTS after consultation with the study directorate.</li>
-</ul>
+<dl class="rows"><div><dt>Course overview</dt><dd>The <a href="https://miro.com/app/board/uXjVG45Ndgk=/?share_link_id=139463839295">Miro board</a> shows the mandatory and elective courses for first-year and second-year students in the weekly timetable. Use it for orientation, and look at it first if you have an idea for a new course.</dd></div><div><dt>Admission</dt><dd>Bachelor's degree with 60 ECTS in sustainable development or equivalent. Up to 30 additional ECTS can be required. Applicants go through an assessment and an interview.</dd></div><div><dt>Master's thesis</dt><dd>usually starts in the third semester and is completed within 12 months. It ends with a 60-minute final examination.</dd></div><div><dt>Places in courses</dt><dd>students of this Master's programme come first, see <a href="#preparing">course places</a>.</dd></div><div><dt>Internship</dt><dd>can be credited with up to 10 ECTS after consultation with the study directorate.</dd></div></dl>
 <h2>Rules for all programmes</h2>
-<ul>
-<li>A programme is passed with an average grade of at least 4.0, once all compulsory courses that cannot be compensated are passed.</li>
-<li>A failed assessment can be retaken once.</li>
-<li>Which insufficient grades can be compensated: see <a href="#grading">I am grading</a>.</li>
-<li>Current courses are in the <a href="https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList">planning list</a> (UniBE login) and in CTS.</li>
-<li>Questions: studienleitungne.cde@unibe.ch</li>
-</ul></article>
+<dl class="rows"><div><dt>Passing</dt><dd>A programme is passed with an average grade of at least 4.0, once all compulsory courses that cannot be compensated are passed.</dd></div><div><dt>Retakes</dt><dd>A failed assessment can be retaken once.</dd></div><div><dt>Compensation</dt><dd>See <a href="#grading">I am grading</a> for the insufficient grades that can be compensated.</dd></div><div><dt>Current courses</dt><dd>They are in the <a href="https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList">planning list</a> (UniBE login) and in CTS.</dd></div><div><dt>Questions</dt><dd>studienleitungne.cde@unibe.ch</dd></div></dl></article>
 <article id="rasci" data-k="RASCI Rollen Aufgaben Zuständigkeit verantwortlich" hidden><a class="back" href="#home">All topics</a><h1 tabindex="-1">Who does what (RASCI)</h1><p>This matrix shows who does what when a course is planned, prepared and taught. Find your role in the top row, then read down the column.</p>
-<ul>
-<li><strong>R (Responsible):</strong> performs the task and delivers the work</li>
-<li><strong>A (Accountable):</strong> has overall accountability and decision-making authority</li>
-<li><strong>S (Supportive):</strong> provides active, hands-on assistance or logistical support</li>
-<li><strong>C (Consulted):</strong> provides input, expertise or advice before or during the process</li>
-<li><strong>I (Informed):</strong> is kept informed of progress, outcomes or key decisions</li>
-</ul>
+<dl class="rows"><div><dt>R (Responsible)</dt><dd>performs the task and delivers the work</dd></div><div><dt>A (Accountable)</dt><dd>has overall accountability and decision-making authority</dd></div><div><dt>S (Supportive)</dt><dd>provides active, hands-on assistance or logistical support</dd></div><div><dt>C (Consulted)</dt><dd>provides input, expertise or advice before or during the process</dd></div><div><dt>I (Informed)</dt><dd>is kept informed of progress, outcomes or key decisions</dd></div></dl>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -598,7 +523,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 </tbody>
 </table></div>
 <h2>Roles in detail</h2>
-<h3>Coordinating lecturer (lead lecturer)</h3>
+<details><summary>Coordinating lecturer (lead lecturer)</summary>
 <p>Holds the academic and organisational lead for the course. Ensures coherence of content, learning outcomes and assessment formats, and is the main contact for the study coordination.</p>
 <ul>
 <li>Academic and didactic coordination of course components</li>
@@ -610,7 +535,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <li>Consulting the study coordination (e.g. on additional lecturers, budget, schedule)</li>
 <li>Transparent assessment criteria and timely feedback to students</li>
 </ul>
-<h3>Involved lecturers</h3>
+</details><details><summary>Involved lecturers</summary>
 <p>Contribute to the course through subject-specific teaching and supervision. They align their content and methods with the overall course design coordinated by the lead lecturer.</p>
 <ul>
 <li>Delivery of assigned lectures, seminars or teaching blocks</li>
@@ -619,7 +544,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <li>Timely feedback and assessments for student work within their area of responsibility</li>
 <li>Participation in team coordination and reflection meetings</li>
 </ul>
-<h3>Teaching assistant</h3>
+</details><details><summary>Teaching assistant</summary>
 <p>Supports the academic and organisational implementation of the course. Serves as a bridge between lecturers, administration and students.</p>
 <ul>
 <li>Support in course planning, communication and coordination</li>
@@ -628,14 +553,14 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <li>Support in group supervision and student communication (e.g. clarifying requirements, deadlines)</li>
 <li>Small teaching inputs when appropriate and agreed with the coordinating lecturer</li>
 </ul>
-<h3>Student assistant</h3>
+</details><details><summary>Student assistant</summary>
 <p>Provides practical and technical support under supervision of the teaching assistant or coordinating lecturer.</p>
 <ul>
 <li>Assisting with course materials, ILIAS uploads and documentation</li>
 <li>Helping to manage group assignments, reading materials or online resources</li>
 <li>Collecting and formatting course data (attendance, feedback, evaluation summaries)</li>
 </ul>
-<h3>Study administration</h3>
+</details><details><summary>Study administration</summary>
 <p>Provides administrative and procedural support to ensure the smooth running of study programmes. Handles enrolment, scheduling, student communication and exam logistics.</p>
 <ul>
 <li>Managing course and exam registration processes</li>
@@ -644,7 +569,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <li>Processing grades and maintaining student records</li>
 <li>Administrative support to the study coordination and teaching staff</li>
 </ul>
-<h3>Study coordination</h3>
+</details><details><summary>Study coordination</summary>
 <p>Ensures the strategic, administrative and procedural alignment of modules and courses with the overall programme. Supports quality assurance, curriculum development, and interfaces between lecturers and university administration.</p>
 <ul>
 <li>Coordination between lecturers within the programme</li>
@@ -653,16 +578,16 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <li>Monitoring workload, credits and alignment with programme learning outcomes</li>
 <li>Supporting curriculum updates and programme development processes</li>
 <li>Coordinating evaluations and quality assurance procedures</li>
-</ul></article>
+</ul></details></article>
 </main>
-<footer>Centre for Development and Environment (CDE), University of Bern. Points marked <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
+<footer>Centre for Development and Environment (CDE), University of Bern. Points under <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
 <script>{
 const $=i=>document.getElementById(i),q=$('q'),arts=[...document.querySelectorAll('article')];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // Suchindex: jede Zeile einer Seite ist ein Treffer
 const idx=arts.flatMap(a=>{const t=a.querySelector('h1').textContent,out=[{a,t,s:'',x:norm(t+' '+a.dataset.k),w:3}];let h='';
- a.querySelectorAll('h2,h3,li,p,tr').forEach(e=>{if(/^H/.test(e.tagName)){h=e.textContent;out.push({a,t,s:h,e,x:norm(h),w:2});return}
-  if(e.closest('li')&&e.tagName=='P')return;const s=(e.tagName=='TR'?[...e.cells].map(c=>c.innerText||c.textContent).filter(Boolean).join(' · '):e.textContent).trim();if(s)out.push({a,t,s,e,x:norm(s+' '+h),w:1})});return out});
+ a.querySelectorAll('h2,h3,summary,li,p,tr,.rows>div').forEach(e=>{if(/^(H|SUMMARY)/.test(e.tagName)){h=e.textContent;out.push({a,t,s:h,e,x:norm(h),w:2});return}
+  if(e.closest('li')&&e.tagName=='P')return;const s=(e.tagName=='TR'?[...e.cells].map(c=>c.innerText||c.textContent).filter(Boolean).join(' · '):e.tagName=='DIV'?[...e.children].map(c=>c.textContent).join(': '):e.textContent).trim();if(s)out.push({a,t,s,e,x:norm(s+' '+h),w:1})});return out});
 const go=e=>{const id=(location.hash||'#home').slice(1),a=arts.find(x=>x.id==id);q.value='';$('results').hidden=true;$('home').hidden=!!a;arts.forEach(x=>x.hidden=x!=a);document.body.classList.toggle('start',!a);document.title=(a?a.querySelector('h1').textContent+' · ':'')+'Teaching at CDE';scrollTo(0,0);if(a&&e)a.querySelector('h1').focus({preventScroll:true})};
 const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hidden){$('results').hidden=true;const id=location.hash.slice(1),a=arts.find(x=>x.id==id);$('home').hidden=!!a;if(a)a.hidden=false}return}
  const ws=v.split(/\s+/),seen={};const hits=idx.filter(i=>ws.every(w=>w.length<4?(' '+i.x.replace(/[^a-z0-9]+/g,' ')).includes(' '+w.replace(/[^a-z0-9]+/g,'')):i.x.includes(w))).sort((a,b)=>b.w-a.w).filter(i=>(seen[i.a.id]=(seen[i.a.id]||0)+1)<=4).slice(0,24);
@@ -670,7 +595,7 @@ const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hid
  $('count').textContent=hits.length?hits.length+(hits.length==1?' result':' results'):'Nothing found. Try another word or ask the study directorate.';
  $('hits').replaceChildren(...hits.map(i=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('strong'),s=document.createElement('span');a.href='#'+i.a.id;b.textContent=i.t;
   let t=i.s;const n=norm(t),p=n.length==t.length?n.indexOf(ws[0]):-1;const from=p>90?p-70:0;if(p>=0){s.append((from?'… ':'')+t.slice(from,p));const m=document.createElement('em');m.textContent=t.slice(p,p+ws[0].length);s.append(m,t.slice(p+ws[0].length,from+230)+(t.length>from+230?' …':''))}else s.textContent=t.slice(0,200);
-  a.append(b,s);a.addEventListener('click',ev=>{ev.preventDefault();const same=location.hash==a.getAttribute('href');if(same)go(1);else{history.pushState(null,'',a.getAttribute('href'));go(1)}if(i.e)i.e.scrollIntoView({block:'center'})});li.append(a);return li}))};
+  a.append(b,s);a.addEventListener('click',ev=>{ev.preventDefault();const same=location.hash==a.getAttribute('href');if(same)go(1);else{history.pushState(null,'',a.getAttribute('href'));go(1)}const d=i.e&&i.e.closest('details');if(d)d.open=true;if(i.e)i.e.scrollIntoView({block:'center'})});li.append(a);return li}))};
 q.addEventListener('input',find);$('f').addEventListener('submit',e=>{e.preventDefault();find()});addEventListener('hashchange',go);addEventListener('popstate',go);
 document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(b){const p=b.closest('.copy').querySelector('p'),o=b.dataset.o||=b.textContent,c=p.cloneNode(true);c.querySelectorAll('a').forEach(a=>a.replaceWith(`${a.textContent} (${a.href})`));let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied':'Selected, press Ctrl+C';setTimeout(()=>b.textContent=o,2500)}});
 // RASCI: eigene Rolle wählen

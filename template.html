@@ -37,6 +37,9 @@ a{color:var(--link);overflow-wrap:anywhere}
 .back{display:inline-flex;align-items:center;min-height:44px}
 article>p,article>ul{max-width:74ch}article li{margin:8px 0}article ul{padding-left:22px}article li::marker{color:var(--akzent)}
 code{font:15px/1.5 "Fira Code",Consolas,ui-monospace,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.rows{margin:0;max-width:900px}.rows>div{padding:12px 0;border-bottom:1px solid var(--line)}.rows>div:last-child{border-bottom:0}.rows dt{font-weight:700}.rows dd{margin:2px 0 0}
+.req{background:var(--soft);border-left:4px solid var(--akzent);border-radius:4px;padding:16px 20px 6px;margin:0 0 36px;max-width:940px}.req h2{font-size:16px;font-weight:700;color:var(--gruen);margin:0 0 2px}
+details{border-bottom:1px solid var(--line);max-width:900px}summary{cursor:pointer;padding:12px 0;font-weight:700}
 mark{background:var(--mark);color:inherit}
 .scroll{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}thead th{background:var(--navy);color:#fff;border-bottom:0}tbody tr:nth-child(odd){background:var(--soft)}
 #rasci table{min-width:760px}#rasci th:not(:first-child),#rasci td:not(:first-child){text-align:center}#rasci td.on{background:var(--hit);font-weight:700;box-shadow:inset 3px 0 var(--akzent),inset -3px 0 var(--akzent)}#rasci th.on{background:var(--oliv-dunkel)}#rasci tr.off{display:none}
@@ -45,7 +48,7 @@ button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 1
 .copy{background:var(--soft);border-radius:4px;padding:12px 16px 14px;margin:10px 0;max-width:86ch}.copy div{display:flex;justify-content:space-between;align-items:center}.copy p{margin:8px 0 0}
 #results li a{padding:12px 4px}#results em{font-style:normal;background:var(--hit)}#count{color:var(--mut)}
 footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut);font-size:15px}
-@media(min-width:820px){.cols{grid-template-columns:7fr 4fr;gap:56px}}
+@media(min-width:820px){.rows>div{display:grid;grid-template-columns:230px 1fr;gap:24px}.rows dd{margin:0}.cols{grid-template-columns:7fr 4fr;gap:56px}}
 @media print{header form,.back,button,.roles{display:none}}
 </style>
 </head>
@@ -68,14 +71,14 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 </div></section>
 {{articles}}
 </main>
-<footer>Centre for Development and Environment (CDE), University of Bern. Points marked <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
+<footer>Centre for Development and Environment (CDE), University of Bern. Points under <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
 <script>{
 const $=i=>document.getElementById(i),q=$('q'),arts=[...document.querySelectorAll('article')];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // Suchindex: jede Zeile einer Seite ist ein Treffer
 const idx=arts.flatMap(a=>{const t=a.querySelector('h1').textContent,out=[{a,t,s:'',x:norm(t+' '+a.dataset.k),w:3}];let h='';
- a.querySelectorAll('h2,h3,li,p,tr').forEach(e=>{if(/^H/.test(e.tagName)){h=e.textContent;out.push({a,t,s:h,e,x:norm(h),w:2});return}
-  if(e.closest('li')&&e.tagName=='P')return;const s=(e.tagName=='TR'?[...e.cells].map(c=>c.innerText||c.textContent).filter(Boolean).join(' · '):e.textContent).trim();if(s)out.push({a,t,s,e,x:norm(s+' '+h),w:1})});return out});
+ a.querySelectorAll('h2,h3,summary,li,p,tr,.rows>div').forEach(e=>{if(/^(H|SUMMARY)/.test(e.tagName)){h=e.textContent;out.push({a,t,s:h,e,x:norm(h),w:2});return}
+  if(e.closest('li')&&e.tagName=='P')return;const s=(e.tagName=='TR'?[...e.cells].map(c=>c.innerText||c.textContent).filter(Boolean).join(' · '):e.tagName=='DIV'?[...e.children].map(c=>c.textContent).join(': '):e.textContent).trim();if(s)out.push({a,t,s,e,x:norm(s+' '+h),w:1})});return out});
 const go=e=>{const id=(location.hash||'#home').slice(1),a=arts.find(x=>x.id==id);q.value='';$('results').hidden=true;$('home').hidden=!!a;arts.forEach(x=>x.hidden=x!=a);document.body.classList.toggle('start',!a);document.title=(a?a.querySelector('h1').textContent+' · ':'')+'Teaching at CDE';scrollTo(0,0);if(a&&e)a.querySelector('h1').focus({preventScroll:true})};
 const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hidden){$('results').hidden=true;const id=location.hash.slice(1),a=arts.find(x=>x.id==id);$('home').hidden=!!a;if(a)a.hidden=false}return}
  const ws=v.split(/\s+/),seen={};const hits=idx.filter(i=>ws.every(w=>w.length<4?(' '+i.x.replace(/[^a-z0-9]+/g,' ')).includes(' '+w.replace(/[^a-z0-9]+/g,'')):i.x.includes(w))).sort((a,b)=>b.w-a.w).filter(i=>(seen[i.a.id]=(seen[i.a.id]||0)+1)<=4).slice(0,24);
@@ -83,7 +86,7 @@ const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hid
  $('count').textContent=hits.length?hits.length+(hits.length==1?' result':' results'):'Nothing found. Try another word or ask the study directorate.';
  $('hits').replaceChildren(...hits.map(i=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('strong'),s=document.createElement('span');a.href='#'+i.a.id;b.textContent=i.t;
   let t=i.s;const n=norm(t),p=n.length==t.length?n.indexOf(ws[0]):-1;const from=p>90?p-70:0;if(p>=0){s.append((from?'… ':'')+t.slice(from,p));const m=document.createElement('em');m.textContent=t.slice(p,p+ws[0].length);s.append(m,t.slice(p+ws[0].length,from+230)+(t.length>from+230?' …':''))}else s.textContent=t.slice(0,200);
-  a.append(b,s);a.addEventListener('click',ev=>{ev.preventDefault();const same=location.hash==a.getAttribute('href');if(same)go(1);else{history.pushState(null,'',a.getAttribute('href'));go(1)}if(i.e)i.e.scrollIntoView({block:'center'})});li.append(a);return li}))};
+  a.append(b,s);a.addEventListener('click',ev=>{ev.preventDefault();const same=location.hash==a.getAttribute('href');if(same)go(1);else{history.pushState(null,'',a.getAttribute('href'));go(1)}const d=i.e&&i.e.closest('details');if(d)d.open=true;if(i.e)i.e.scrollIntoView({block:'center'})});li.append(a);return li}))};
 q.addEventListener('input',find);$('f').addEventListener('submit',e=>{e.preventDefault();find()});addEventListener('hashchange',go);addEventListener('popstate',go);
 document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(b){const p=b.closest('.copy').querySelector('p'),o=b.dataset.o||=b.textContent,c=p.cloneNode(true);c.querySelectorAll('a').forEach(a=>a.replaceWith(`${a.textContent} (${a.href})`));let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied':'Selected, press Ctrl+C';setTimeout(()=>b.textContent=o,2500)}});
 // RASCI: eigene Rolle wählen

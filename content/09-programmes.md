@@ -71,8 +71,8 @@ Information, forms and more for all study programmes are on the [ILIAS overview 
 
 ## Rules for all programmes
 
-- A programme is passed with an average grade of at least 4.0, once all compulsory courses that cannot be compensated are passed.
-- A failed assessment can be retaken once.
-- Which insufficient grades can be compensated: see [I am grading](#grading).
-- Current courses are in the [planning list](https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList) (UniBE login) and in CTS.
-- Questions: studienleitungne.cde@unibe.ch
+- **Passing:** A programme is passed with an average grade of at least 4.0, once all compulsory courses that cannot be compensated are passed.
+- **Retakes:** A failed assessment can be retaken once.
+- **Compensation:** See [I am grading](#grading) for the insufficient grades that can be compensated.
+- **Current courses:** They are in the [planning list](https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList) (UniBE login) and in CTS.
+- **Questions:** studienleitungne.cde@unibe.ch

@@ -3,16 +3,22 @@ summary: Master's thesis, expenses, publishing
 keywords: Co-Supervisor Budget Feldbesuch Examinatorenliste Masterarbeit Betreuung Spesen Feldarbeit Verteidigung Schlussprüfung Zenodo publizieren
 ---
 
-### Master's thesis
+## Required
 
-- **Supervisor:** must be on the list of examiners approved by the Faculty (see ILIAS). The supervisor is responsible for the examination and is the first examiner. The supervisor is also responsible for the budget and field visits, even if a co-supervisor takes on these tasks.
-- **Second examiner:** is invited by the student, must also be on the list and cannot be the co-supervisor.
-- **Co-supervisor or resource person:** possible, not mandatory. Can take on tasks, but the responsibility stays with the supervisor. Ask the study directorate who can co-supervise.
-- **Final examination:** 60 minutes, with 35 to 40 minutes of public presentation and 20 to 25 minutes of questions. Students register at least four weeks in advance (study plan Art. 40).
-- **Fieldwork costs:** The CDE Master can contribute to fieldwork costs. Ask the study directorate for the current amounts.
+- **Supervisor:** Must be on the list of examiners approved by the Faculty (see ILIAS). Is the first examiner and responsible for the examination, the budget and field visits, even if a co-supervisor takes on tasks.
+- **Second examiner:** Is invited by the student, must also be on the list and cannot be the co-supervisor.
+- **Final examination:** Students register at least four weeks in advance (study plan Art. 40).
+- **Expenses:** Only what was approved in advance in a budget is reimbursed.
+- **Publishing student work:** Ask the study directorate first. You also need the consent of the students and the responsible lecturer.
 
-### All student work
+## Master's thesis
 
-- **Who supervises which topics:** see the list on [SharePoint](https://unibe365.sharepoint.com/teams/cde-lehre.az) (UniBE login).
-- **Expenses:** Only what was approved in advance in a budget is reimbursed. Public transport with Half Fare Travelcard, starting in Bern. There are limits for gifts to interview partners and for survey incentives. Ask the study directorate before you plan them.
-- **Publishing good work:** Ask the study directorate first. You also need the consent of the students and the responsible lecturer. The teaching secretariat then puts the PDF on Zenodo. [Published examples](https://www.cde.unibe.ch/studies/minor_programmes/student_works/index_eng.html)
+- **Co-supervisor or resource person:** Possible, not mandatory. Ask the study directorate who can co-supervise.
+- **Final examination:** 60 minutes: 35 to 40 minutes of public presentation, 20 to 25 minutes of questions.
+- **Fieldwork costs:** The CDE Master can contribute. Ask the study directorate for the current amounts.
+
+## All student work
+
+- **Who supervises which topics:** See the list on [SharePoint](https://unibe365.sharepoint.com/teams/cde-lehre.az) (UniBE login).
+- **Travel and gifts:** Public transport with Half Fare Travelcard, starting in Bern. There are limits for gifts to interview partners and for survey incentives. Ask the study directorate before you plan them.
+- **Zenodo:** The teaching secretariat puts the PDF online. [Published examples](https://www.cde.unibe.ch/studies/minor_programmes/student_works/index_eng.html)
