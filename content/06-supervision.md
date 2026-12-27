@@ -6,7 +6,7 @@ keywords: Co-Supervisor Budget Feldbesuch Examinatorenliste Masterarbeit Betreuu
 
 ## Required
 
-- **Supervisor:** Must be on the list of examiners approved by the Faculty (see ILIAS). Is the first examiner and responsible for the examination, the budget and field visits, even if a co-supervisor takes on tasks.
+- **Supervisor:** Must be on the [list of examiners](https://ilias.unibe.ch/go/file/3783546/download) approved by the Faculty (ILIAS, UniBE login). Is the first examiner and responsible for the examination, the budget and field visits, even if a co-supervisor takes on tasks.
 - **Second examiner:** Is invited by the student, must also be on the list and cannot be the co-supervisor.
 - **Final examination:** Students register at least four weeks in advance (study plan Art. 40).
 - **Expenses:** Only what was approved in advance in a budget is reimbursed.
