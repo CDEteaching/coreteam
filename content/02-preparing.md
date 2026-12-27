@@ -8,7 +8,7 @@ keywords: Raum Raumzuteilung room Anmeldung Anmeldefenster Platzbeschränkung Pr
 
 - **Room:** Before the semester starts, check in [CTS](https://www.ksl.unibe.ch/) which room you have been given. Room requests cannot always be met. Update the info paper if necessary.
 - **Registrations:** Before the first session, check in [CTS](https://www.ksl.unibe.ch/) how many students have registered, whether registration needs to be closed, and who has priority if places are limited (see below).
-- **Info paper:** Use the template (see [where to find files](#preparing)), copy in the [standard texts](#infopaper), and upload it to ILIAS in the first week of the semester at the latest.
+- **Info paper:** Use the template (see below), copy in the [standard texts](#infopaper), and upload it to ILIAS in the first week of the semester at the latest.
 - **Room or time changes:** Whenever you write to students about a change of room or time, always copy in (cc) the teaching secretariat.
 
 ## Course places in the Master Sustainability Transformations
