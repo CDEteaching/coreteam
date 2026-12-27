@@ -28,6 +28,7 @@ These folders are on the CDE teaching server. You need access to the university 
 - **Templates:** `\education\03_Studienprogramme_NE\08_Vorlagen_Lehre`
 - **Info paper template (Master Sustainability Transformations):** `\education\03_Studienprogramme_NE\08_Vorlagen_Lehre\Template_Info paper_SusTrafo.docx`
 - **Assessment grids:** `\education\03_Studienprogramme_NE\08_Vorlagen_Lehre\Bewertungsraster_Evaluation grids`
+- **Teaching Assessment Tool:** `\education\03_Studienprogramme_NE\08_Vorlagen_Lehre\Teaching Tool Assessment_CDE.xlsx`
 - **Bachelor:** `\education\03_Studienprogramme_NE\01_BSc_Mi_NE_CDE`
 - **Master:** `\education\03_Studienprogramme_NE\00_Master SusTrafo`
 - **Course overviews:** `\education\03_Studienprogramme_NE\03_Studienleitung\Veranstaltungsangebot`
