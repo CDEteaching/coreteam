@@ -6,7 +6,7 @@ keywords: KI AI policy Plagiat plagiarism Noten bewerten Bewertungsraster ungen√
 
 ## Required
 
-- **Assessment grid:** Use a grid (essays, reflections, presentations) or the Teaching Assessment Tool (e.g. for ILIASexam). The grids are in `\education\03_Studienprogramme_NE\08_Vorlagen_Lehre\Bewertungsraster_Evaluation grids`, the tool is `\education\03_Studienprogramme_NE\08_Vorlagen_Lehre\Teaching Tool Assessment_CDE.xlsx`.
+- **Assessment grid:** Use a grid (essays, reflections, presentations) or the Teaching Assessment Tool (e.g. for ILIASexam). Both are in `\education\03_Studienprogramme_NE\08_Vorlagen_Lehre`: folder `Bewertungsraster_Evaluation grids` and file `Teaching Tool Assessment_CDE.xlsx`.
 - **Written exams:** Report results within one month (RSL Art. 23).
 - **Grades in CTS:** Enter them in [CTS](https://www.ksl.unibe.ch/) by the beginning of calendar week 7 (autumn semester) or 37 (spring semester), so that students can graduate in the same semester.
 
