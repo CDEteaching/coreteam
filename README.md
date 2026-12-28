@@ -6,6 +6,7 @@ Die Texte stehen im Obsidian-Vault «CDEteaching» (OneDrive des Lehreteams), ei
 
 - `build.py`: `pip install markdown pyyaml`, dann
   - `python build.py public <Vault>`: erzeugt `docs/index.html`, liest nur `public-coreteam`
+  - `python build.py students <Vault>`: erzeugt `dist/students/index.html`, die Seite für Studierende, liest nur `public-students`
   - `python build.py internal <Vault>`: erzeugt `dist/CDE-Teaching-intern.html`, eine einzige Datei mit allen Ordnern. Sie gehört in den Vault, nie in dieses Repository.
 - Serverpfade ab `\education\` sind in der internen Datei anklickbar. Die Serveradresse steht nur im Vault (`internal/_Server.md`), nie hier.
 - Bricht ab bei Passwörtern und Matrikelnummern, in den `public`-Ordnern auch bei IP-Adressen und Beträgen in CHF, und bei Links auf Notizen, die in der Fassung fehlen.

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-name="Teaching at CDE<!--internal--> (internal)<!--/internal-->">
+<html lang="en" data-name="<!--staff-->Teaching at CDE<!--/staff--><!--students-->Studying at CDE<!--/students--><!--internal--> (internal)<!--/internal-->">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Icons: Font Awesome Free 6.7.2, fontawesome.com, CC BY 4.0. Font: Roboto, SIL OFL 1.1 -->
-<title>Teaching at CDE<!--internal--> (internal)<!--/internal--></title>
-<meta name="claude:search" content="Reference site for teaching staff at CDE: rules and practical information by situation, study programmes, RASCI matrix and info paper texts. People search in English or German and copy standard texts.">
+<title><!--staff-->Teaching at CDE<!--/staff--><!--students-->Studying at CDE: Master Sustainability Transformations<!--/students--><!--internal--> (internal)<!--/internal--></title>
+<!--staff--><meta name="claude:search" content="Reference site for teaching staff at CDE: rules and practical information by situation, study programmes, RASCI matrix and info paper texts. People search in English or German and copy standard texts."><!--/staff--><!--students--><meta name="claude:search" content="Reference site for students of the Master Sustainability Transformations at CDE: study path, registration, electives, assessments, exchange, thesis, dates and contacts. Tiles by topic and a search in English or German."><!--/students-->
 <meta name="robots" content="noindex">
-<meta name="description" content="Rules and practical information for teaching staff at the Centre for Development and Environment.">
+<!--staff--><meta name="description" content="Rules and practical information for teaching staff at the Centre for Development and Environment."><!--/staff--><!--students--><meta name="description" content="Information for students of the Master Sustainability Transformations, University of Bern."><!--/students-->
 <style>
 /* Farben, Schrift und Radien: CDE Design System (hell) und dessen dunkle Fassung */
 @font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url({{roboto-400}}) format("woff2")}
@@ -23,7 +23,8 @@ header>div,main,footer{padding-inline:max(16px,calc((100vw - 1080px)/2))}
 .name{color:var(--tinte);text-decoration:none;font-size:20px;display:inline-flex;align-items:flex-end;min-height:44px}
 .lead{font-size:clamp(28px,4.4vw,46px);line-height:1.1;font-weight:400;margin:8px 0 22px;max-width:22ch;text-wrap:balance}
 body:not(.start) .lead{display:none}
-.stand{margin:0 0 14px;font-size:15px}
+<!--students-->.sub{margin:0;font-size:18px}body:not(.start) .sub{margin-bottom:12px}
+<!--/students-->.stand{margin:0 0 14px;font-size:15px}
 form{display:flex;max-width:760px}
 input{flex:1;font:inherit;font-size:18px;min-height:54px;padding:10px 16px;border:0;border-radius:4px;background:var(--weiss);color:var(--tinte)}
 input::placeholder{color:#6b685f}
@@ -65,29 +66,35 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 </head>
 <body class="start">
 <header>
-<div class="marke"><img src="{{logo}}" width="1073" height="1163" alt="University of Bern, CDE, Centre for Development and Environment"><a class="name" href="#home">Teaching at CDE</a></div>
+<div class="marke"><img src="{{logo}}" width="1073" height="1163" alt="University of Bern, CDE, Centre for Development and Environment"><a class="name" href="#home"><!--staff-->Teaching at CDE<!--/staff--><!--students-->Studying at CDE<!--/students--></a></div>
 <div class="band">
 <!--internal--><p class="stand"><strong>Internal version for the CDE teaching team.</strong> As of {{today}}.</p>
-<!--/internal--><p class="lead">Rules and practical information for teaching staff</p>
-<form role="search" id="f"><input id="q" type="search" autocomplete="off" aria-label="Search in English or German" placeholder="Search in English or German, e.g. late, krank, Spesen"></form></div>
+<!--/internal--><!--staff--><p class="lead">Rules and practical information for teaching staff</p><!--/staff--><!--students--><p class="sub">Master Sustainability Transformations</p><p class="lead">From your first day to your diploma</p><!--/students-->
+<form role="search" id="f"><input id="q" type="search" autocomplete="off" aria-label="Search in English or German" placeholder="Search in English or German, e.g. <!--staff-->late, krank, Spesen<!--/staff--><!--students-->deregister, krank, thesis<!--/students-->"></form></div>
 </header>
 <main>
 <section id="results" hidden><h1>Search results</h1><p id="count" role="status"></p><ul class="list" id="hits"></ul></section>
 <section id="home">
-<h2>Topics</h2><ul class="tiles">{{situations}}</ul>
-<!--internal-->{{extra}}<!--/internal--><div class="cols"><div><h2>Programmes and roles</h2><ul class="tiles two">{{reference}}</ul></div>
-<div><h2>Internal, with UniBE login</h2><dl class="rows">
+<h2><!--staff-->Topics<!--/staff--><!--students-->Your studies<!--/students--></h2><ul class="tiles">{{situations}}</ul>
+<!--internal-->{{extra}}<!--/internal--><div class="cols"><div><h2><!--staff-->Programmes and roles<!--/staff--><!--students-->Good to know<!--/students--></h2><ul class="tiles two">{{reference}}</ul></div>
+<!--staff--><div><h2>Internal, with UniBE login</h2><dl class="rows">
 <div><dt><a href="https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList">Planning list</a></dt><dd>Courses, assessments, deadlines</dd></div>
 <div><dt><a href="https://ilias.unibe.ch/go/crs/900306">ILIAS overview</a></dt><dd>Information and forms for all programmes</dd></div>
 <div><dt><a href="https://unibe365.sharepoint.com/teams/cde-lehre.az/Freigegebene%20Dokumente/General/CDE%20Lehreteam">OneNote</a></dt><dd>Notebook of the CDE teaching team</dd></div>
 </dl><h2 class="pub">Open to everyone</h2><dl class="rows">
 <div><dt><a href="https://cdeteaching.github.io/CDEteaching/">E-learning courses</a></dt><dd>Open educational resources by CDE</dd></div>
-</dl></div></div></section>
+</dl></div><!--/staff--><!--students--><div><h2>Quick links</h2><dl class="rows">
+<div><dt><a href="https://www.ksl.unibe.ch/">CTS</a></dt><dd>Register for courses, see your grades</dd></div>
+<div><dt><a href="https://ilias.unibe.ch/">ILIAS</a></dt><dd>Course materials and bulletin board</dd></div>
+<div><dt><a href="https://www.philnat.unibe.ch/studies/study_programs/masters_in_sustainability_transformations/index_eng.html#pane1471275">Course overview</a></dt><dd>Courses of the current semesters</dd></div>
+<div><dt><a href="https://www.philnat.unibe.ch/unibe/portal/fak_naturwis/content/e17061/e17063/e1471259/e1681710/e1793414/Module_Course_overview_SusTrafo_eng.pdf">Module overview</a></dt><dd>All modules and courses in detail (PDF)</dd></div>
+<div><dt><a href="https://www.unibe.ch/e1006/e15237/e1524876/231129_SP_NachhaltigeEntwicklung_def_English_final_ger.pdf">Study plan</a></dt><dd>The rules of the programme (PDF)</dd></div>
+</dl></div><!--/students--></div></section>
 {{articles}}
 {{roadmaps}}
 <dialog id="rm" aria-labelledby="rmt"><div class="rmh"><div><p>Course roadmap</p><h2 id="rmt"></h2></div><button type="button" id="rmx">Close</button></div><div class="rmb" id="rmb" tabindex="0"></div><div class="rmf"><a id="rmd" download>Download as PDF</a></div></dialog>
 </main>
-<footer><p class="report"><strong>Something wrong, missing or unclear?</strong> <!--public--><a id="rg" href="https://github.com/CDEteaching/coreteam/issues/new?template=report.yml">Report it on GitHub</a> (public, needs a free account) or <a id="re" href="mailto:studienleitungne.cde@unibe.ch">by e-mail</a><!--/public--><!--internal--><a id="re" href="mailto:studienleitungne.cde@unibe.ch">Report it by e-mail</a><!--/internal-->. Please do not include any student data.</p>Centre for Development and Environment (CDE), University of Bern. Points under <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
+<footer><p class="report"><strong>Something wrong, missing or unclear?</strong> <!--public--><a id="rg" href="https://github.com/CDEteaching/coreteam/issues/new?template=report.yml">Report it on GitHub</a> (public, needs a free account) or <a id="re" href="mailto:studienleitungne.cde@unibe.ch">by e-mail</a><!--/public--><!--students--><a id="re" href="mailto:studienleitungne.cde@unibe.ch">Tell us by e-mail</a><!--/students--><!--internal--><a id="re" href="mailto:studienleitungne.cde@unibe.ch">Report it by e-mail</a><!--/internal-->. <!--staff-->Please do not include any student data.<!--/staff--></p>Centre for Development and Environment (CDE), University of Bern. <!--staff-->Points under <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch<!--/staff--><!--students-->The study regulations (RSL) and the study plan take precedence; the German versions are legally valid. Questions about your studies: sustrafo-advice.cde@unibe.ch. As of {{today}}.<!--/students--></footer>
 <script>{
 const $=i=>document.getElementById(i),q=$('q'),arts=[...document.querySelectorAll('article')];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -96,12 +103,12 @@ const idx=arts.flatMap(a=>{const t=a.querySelector('h1').textContent,out=[{a,t,s
  a.querySelectorAll('h2,h3,summary,li,p,tr,.rows>div').forEach(e=>{if(/^(H|SUMMARY)/.test(e.tagName)){h=e.textContent;out.push({a,t,s:h,e,x:norm(h),w:2});return}
   if(e.closest('li')&&e.tagName=='P')return;const s=(e.tagName=='TR'?[...e.cells].map(c=>c.innerText||c.textContent).filter(Boolean).join(' · '):e.tagName=='DIV'?[...e.children].map(c=>c.textContent).join(': '):e.textContent).trim();if(s)out.push({a,t,s,e,x:norm(s+' '+h),w:1})});return out});
 // Fehlermeldung: Name der offenen Seite mitgeben
-const report=t=>{const c=encodeURIComponent;if($('rg'))$('rg').href='https://github.com/CDEteaching/coreteam/issues/new?template=report.yml&title='+c('['+t+'] ')+'&page='+c(t);$('re').href='mailto:studienleitungne.cde@unibe.ch?subject='+c('Teaching page: '+t)+'&body='+c('Page: '+t+'\n\nWhat is the problem?\n\nWhat should it say or do instead?\n')};
+const report=t=>{const c=encodeURIComponent;if($('rg'))$('rg').href='https://github.com/CDEteaching/coreteam/issues/new?template=report.yml&title='+c('['+t+'] ')+'&page='+c(t);$('re').href='mailto:studienleitungne.cde@unibe.ch?subject='+c('<!--staff-->Teaching<!--/staff--><!--students-->Student<!--/students--> page: '+t)+'&body='+c('Page: '+t+'\n\nWhat is the problem?\n\nWhat should it say or do instead?\n')};
 const go=e=>{const id=(location.hash||'#home').slice(1),a=arts.find(x=>x.id==id);q.value='';$('results').hidden=true;$('home').hidden=!!a;arts.forEach(x=>x.hidden=x!=a);document.body.classList.toggle('start',!a);document.title=(a?a.querySelector('h1').textContent+' · ':'')+document.documentElement.dataset.name;report(a?a.querySelector('h1').textContent:'Start page');scrollTo(0,0);if(a&&e)a.querySelector('h1').focus({preventScroll:true})};
 const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hidden){$('results').hidden=true;const id=location.hash.slice(1),a=arts.find(x=>x.id==id);$('home').hidden=!!a;if(a)a.hidden=false}return}
  const ws=v.split(/\s+/),seen={};const hits=idx.filter(i=>ws.every(w=>w.length<4?(' '+i.x.replace(/[^a-z0-9]+/g,' ')).includes(' '+w.replace(/[^a-z0-9]+/g,'')):i.x.includes(w))).sort((a,b)=>b.w-a.w).filter(i=>(seen[i.a.id]=(seen[i.a.id]||0)+1)<=4).slice(0,24);
  $('home').hidden=true;arts.forEach(x=>x.hidden=true);$('results').hidden=false;
- $('count').textContent=hits.length?hits.length+(hits.length==1?' result':' results'):'Nothing found. Try another word or ask the study directorate.';
+ $('count').textContent=hits.length?hits.length+(hits.length==1?' result':' results'):'Nothing found. Try another word or ask <!--staff-->the study directorate<!--/staff--><!--students-->student advice: sustrafo-advice.cde@unibe.ch<!--/students-->.';
  $('hits').replaceChildren(...hits.map(i=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('strong'),s=document.createElement('span');a.href='#'+i.a.id;b.textContent=i.t;
   let t=i.s;const n=norm(t),p=n.length==t.length?n.indexOf(ws[0]):-1;const from=p>90?p-70:0;if(p>=0){s.append((from?'… ':'')+t.slice(from,p));const m=document.createElement('em');m.textContent=t.slice(p,p+ws[0].length);s.append(m,t.slice(p+ws[0].length,from+230)+(t.length>from+230?' …':''))}else s.textContent=t.slice(0,200);
   a.append(b,s);a.addEventListener('click',ev=>{ev.preventDefault();const same=location.hash==a.getAttribute('href');if(same)go(1);else{history.pushState(null,'',a.getAttribute('href'));go(1)}const d=i.e&&i.e.closest('details');if(d)d.open=true;if(i.e)i.e.scrollIntoView({block:'center'})});li.append(a);return li}))};

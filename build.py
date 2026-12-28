@@ -1,14 +1,17 @@
-"""Baut aus den Notizen im Vault «CDEteaching» die öffentliche Seite (docs/index.html) oder die interne Datei (dist/).
-Aufruf: pip install markdown pyyaml && python build.py public|internal <Ordner des Vaults>"""
+"""Baut aus den Notizen im Vault «CDEteaching» die öffentliche Seite des Lehrteams (docs/index.html),
+die Seite für Studierende (dist/students/index.html) oder die interne Datei (dist/).
+Aufruf: pip install markdown pyyaml && python build.py public|students|internal <Ordner des Vaults>"""
 import base64, concurrent.futures, datetime, hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile, urllib.parse
 import markdown, yaml
 
 ROOT = pathlib.Path(__file__).parent
-if len(sys.argv) != 3 or sys.argv[1] not in ("public", "internal"):
-    raise SystemExit("Aufruf: python build.py public|internal <Ordner des Vaults>")
-INTERNAL, VAULT = sys.argv[1] == "internal", pathlib.Path(sys.argv[2])
-# Die öffentliche Seite liest nur public-coreteam. Die interne Datei enthält alle Ordner.
-FOLDERS = ["public-coreteam", "public-students", "internal"] if INTERNAL else ["public-coreteam"]
+if len(sys.argv) != 3 or sys.argv[1] not in ("public", "students", "internal"):
+    raise SystemExit("Aufruf: python build.py public|students|internal <Ordner des Vaults>")
+MODE, VAULT = sys.argv[1], pathlib.Path(sys.argv[2])
+INTERNAL, STAFF = MODE == "internal", MODE != "students"
+# Die beiden öffentlichen Seiten lesen nur ihren eigenen Ordner. Die interne Datei enthält alle.
+FOLDERS = {"public": ["public-coreteam"], "students": ["public-students"], "internal": ["public-coreteam", "public-students", "internal"]}[MODE]
+SECTIONS = {"public-coreteam": ["Topics", "Programmes and roles"], "public-students": ["Your studies", "Good to know"]}  # Reihenfolge auf der Startseite
 FORBIDDEN = {r"(?i)\bpw\s*:|passwor[dt]\s*:": "Passwort", r"\b\d{2}-\d{3}-\d{3}\b": "Matrikelnummer"}
 FORBIDDEN_PUBLIC = {r"\d{1,3}(\.\d{1,3}){3}": "IP-Adresse", r"\bCHF\b|\bFr\.\s*\d": "Betrag"}
 # Verweise wie «RSL Art. 23» werden automatisch verlinkt (englische Fassungen, rechtsgültig ist die deutsche)
@@ -30,7 +33,7 @@ for folder in FOLDERS:
         m = re.match(r"---\n(.*?)\n---\n?(.*)", raw, flags=re.S)
         meta, body = (yaml.safe_load(m[1]) or {}, m[2]) if m else ({}, raw)
         title = title_of(f.stem)
-        page = {"id": re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"), "section": "Topics", "icon": "clipboard-list", "summary": "", "keywords": ""}
+        page = {"id": re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"), "section": SECTIONS.get(folder, [""])[0], "icon": "clipboard-list", "summary": "", "keywords": ""}
         page |= {k: str(v) for k, v in meta.items() if v} | {"title": title, "folder": folder, "body": body}
         if f.stem in notes or page["id"] in [n["id"] for n in notes.values()]:
             raise SystemExit(f"{folder}/{f.name}: Name oder id gibt es schon.")
@@ -82,7 +85,7 @@ for stem, page in notes.items():
         return '<dl class="rows">' + "".join(f"<div><dt>{p[1]}</dt><dd>{p[2]}</dd></div>" for p in parts) + "</dl>"
     h = re.sub(r"<ul>((?:(?!<ul>).)*?)</ul>", rows, h, flags=re.S)
     h = re.sub(r'(<h2>Required</h2>\s*<dl.*?</dl>)', r'<section class="req">\1</section>', h, flags=re.S)
-    if page["id"] == "rasci":  # Rollenbeschreibungen einklappen
+    if page["id"] in ("rasci", "modules"):  # Rollen- und Modulbeschreibungen einklappen
         h = re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h[23]>|$)", r"<details><summary>\1</summary>\2</details>", h, flags=re.S)
     pages.append({**page, "html": h})
 
@@ -93,7 +96,7 @@ by_id = {p["id"]: p["html"] for p in pages}
 MEANS = {"A/R": "You are accountable and do it", "A": "You are accountable", "R": "You do it", "S": "You support", "R/S": "You do it or support",
          "S/R": "You support or do it", "(R)": "You contribute if agreed", "C": "You are consulted", "I": "You are informed", "C/I": "You are consulted or informed"}
 plain = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
-table = [[plain(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, flags=re.S)] for tr in re.findall(r"<tr>(.*?)</tr>", by_id["rasci"], flags=re.S)]
+table = [] if not STAFF else [[plain(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, flags=re.S)] for tr in re.findall(r"<tr>(.*?)</tr>", by_id["rasci"], flags=re.S)]
 
 
 def rule(ref):
@@ -156,7 +159,7 @@ def roadmap(rid, column, name):
     return f"<p>{intro}</p>" + "".join(out)
 
 
-roadmaps = {rid: (name, roadmap(rid, column, name)) for rid, column, name in plan["roles"]}
+roadmaps = {rid: (name, roadmap(rid, column, name)) for rid, column, name in plan["roles"]} if STAFF else {}
 missing = [r[0] for r in table[1:] if r[0] not in used and r[0] not in {"Term planning (start early enough)", "Term preparation", "Teaching delivery", "Student supervision"}]
 if missing:
     raise SystemExit(f"roadmap.json: diese RASCI-Aufgaben fehlen: {missing}")
@@ -169,16 +172,18 @@ sections = "\n".join(
 icon = lambda n: re.sub(r'<!--.*?-->', '', (ROOT / 'assets/icons' / f'{n}.svg').read_text(encoding='utf-8'), flags=re.S).replace('<svg ', '<svg aria-hidden="true" fill="currentColor" ', 1)
 card = lambda p: f'<li><a href="#{p["id"]}">{icon(p["icon"])}<strong>{e(p["title"])}</strong><span>{e(p["summary"])}</span></a></li>'
 cards = lambda folder, section=None: "".join(card(p) for p in pages if p["folder"] == folder and section in (None, p["section"]))
-unknown = {p["section"] for p in pages if p["folder"] == "public-coreteam"} - {"Topics", "Programmes and roles"}
-if unknown:
-    raise SystemExit(f"section: {unknown} gibt es nicht. Möglich sind «Topics» und «Programmes and roles».")
+for p in pages:
+    if p["folder"] in SECTIONS and p["section"] not in SECTIONS[p["folder"]]:
+        raise SystemExit(f"{p['title']}: section «{p['section']}» gibt es nicht. Möglich sind {SECTIONS[p['folder']]}.")
 extra = "".join(f'<h2>{name}</h2><ul class="tiles">{cards(folder)}</ul>' for folder, name in [("internal", "Only in this internal version"), ("public-students", "For students")] if cards(folder))
+MAIN = "public-coreteam" if STAFF else "public-students"
 today = datetime.date.today().strftime("%d %B %Y").lstrip("0")
 t = (ROOT / "template.html").read_text(encoding="utf-8")
-# Teile zwischen <!--public--> oder <!--internal--> und dem Schlusszeichen kommen nur in die jeweilige Fassung
-drop, keep = ("public", "internal") if INTERNAL else ("internal", "public")
-t = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", t, flags=re.S).replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
-out = (t.replace("{{situations}}", cards("public-coreteam", "Topics")).replace("{{reference}}", cards("public-coreteam", "Programmes and roles"))
+# Teile zwischen <!--public-->, <!--students--> oder <!--internal--> und dem Schlusszeichen kommen nur in die jeweilige Fassung,
+# Teile zwischen <!--staff--> in die öffentliche Seite des Lehrteams und in die interne Datei
+for part, keep in {"staff": STAFF, "public": MODE == "public", "students": MODE == "students", "internal": INTERNAL}.items():
+    t = re.sub(rf"<!--{part}-->(.*?)<!--/{part}-->", r"\1" if keep else "", t, flags=re.S)
+out = (t.replace("{{situations}}", cards(MAIN, SECTIONS[MAIN][0])).replace("{{reference}}", cards(MAIN, SECTIONS[MAIN][1]))
         .replace("{{extra}}", extra).replace("{{today}}", today).replace("{{articles}}", sections).replace("{{roadmaps}}", templates))
 # Logo und Schrift direkt einbetten, damit die Seite nichts von fremden Servern lädt
 for key, name, mime in [("logo", "cde-logo-en.png", "image/png"), ("roboto-400", "roboto-latin-400-normal.woff2", "font/woff2"),
@@ -194,7 +199,7 @@ def no_server(text, where):
 
 no_server("".join(body for _, body in roadmaps.values()), "Fahrplan-PDFs")  # die PDFs sind immer öffentlich
 if not INTERNAL:
-    no_server(out, "docs/index.html")
+    no_server(out, "Seite")
 
 # PDF pro Rolle, nur neu gedruckt, wenn sich der Inhalt geändert hat (braucht Chrome oder Chromium)
 pdf_dir = ROOT / "docs/roadmaps"
@@ -205,7 +210,7 @@ css = css.replace("{{roboto-400}}", uri("roboto-latin-400-normal.woff2", "font/w
 digest = hashlib.sha256((css + json.dumps(roadmaps)).encode()).hexdigest()
 stamp = pdf_dir / "source.sha256"
 chrome = next(filter(None, map(shutil.which, ["google-chrome", "chromium", "chrome"])), None)
-if not stamp.exists() or stamp.read_text().strip() != digest:
+if STAFF and (not stamp.exists() or stamp.read_text().strip() != digest):
     if not chrome:
         raise SystemExit("Der Fahrplan hat sich geändert, für die PDFs fehlt Chrome oder Chromium.")
 
@@ -237,9 +242,11 @@ if INTERNAL:  # alles in einer Datei: die PDFs stecken als Daten darin
                     f'data-p="{html.escape(chr(92) * 2 + server[1] + path)}">{icon("copy")}</button>')
         out = re.sub(r"<code>(\\education\\[^<]*)</code>", server_link, out)
     target = ROOT / "dist/CDE-Teaching-intern.html"
+elif MODE == "students":
+    target = ROOT / "dist/students/index.html"
 else:
     target = ROOT / "docs/index.html"
     (ROOT / "docs/.nojekyll").touch()
-target.parent.mkdir(exist_ok=True)
+target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text(out, encoding="utf-8")
 print(f"{target}: {len(pages)} Seiten, {len(out)//1024} KB")
