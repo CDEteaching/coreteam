@@ -185,6 +185,17 @@ for key, name, mime in [("logo", "cde-logo-en.png", "image/png"), ("roboto-400",
                         ("roboto-700", "roboto-latin-700-normal.woff2", "font/woff2")]:
     out = out.replace("{{%s}}" % key, f"data:{mime};base64," + base64.b64encode((ROOT / "assets" / name).read_bytes()).decode())
 
+def no_server(text, where):
+    """Letzte Sperre vor dem Schreiben: keine IP-Adresse und kein Serverlink in dem, was öffentlich wird."""
+    text = re.sub(r'<svg.*?</svg>|base64,[A-Za-z0-9+/=]+', "", text, flags=re.S)
+    if hit := re.search(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])|file:/{2,}|\\\\[\w.-]+\\", text):
+        raise SystemExit(f"{where}: «{hit[0]}» sieht nach einer Serveradresse aus. Nichts geschrieben.")
+
+
+no_server("".join(body for _, body in roadmaps.values()), "Fahrplan-PDFs")  # die PDFs sind immer öffentlich
+if not INTERNAL:
+    no_server(out, "docs/index.html")
+
 # PDF pro Rolle, nur neu gedruckt, wenn sich der Inhalt geändert hat (braucht Chrome oder Chromium)
 pdf_dir = ROOT / "docs/roadmaps"
 pdf_dir.mkdir(exist_ok=True)
