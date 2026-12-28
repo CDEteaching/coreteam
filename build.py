@@ -1,22 +1,70 @@
-"""Baut docs/index.html aus content/*.md und template.html.  Aufruf: pip install markdown && python build.py"""
-import base64, concurrent.futures, datetime, hashlib, html, json, pathlib, re, shutil, subprocess, tempfile
-import markdown
+"""Baut aus den Notizen im Vault «CDEteaching» die öffentliche Seite (docs/index.html) oder die interne Datei (dist/).
+Aufruf: pip install markdown pyyaml && python build.py public|internal <Ordner des Vaults>"""
+import base64, concurrent.futures, datetime, hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile
+import markdown, yaml
 
 ROOT = pathlib.Path(__file__).parent
-FORBIDDEN = {r"\d{1,3}(\.\d{1,3}){3}": "IP-Adresse", r"(?i)\bpw\s*:|passwor[dt]\s*:": "Passwort",
-             r"\b\d{2}-\d{3}-\d{3}\b": "Matrikelnummer",
-             r"\bCHF\b|\bFr\.\s*\d": "Betrag"}
+if len(sys.argv) != 3 or sys.argv[1] not in ("public", "internal"):
+    raise SystemExit("Aufruf: python build.py public|internal <Ordner des Vaults>")
+INTERNAL, VAULT = sys.argv[1] == "internal", pathlib.Path(sys.argv[2])
+# Die öffentliche Seite liest nur public-coreteam. Die interne Datei enthält alle Ordner.
+FOLDERS = ["public-coreteam", "public-students", "internal"] if INTERNAL else ["public-coreteam"]
+FORBIDDEN = {r"(?i)\bpw\s*:|passwor[dt]\s*:": "Passwort", r"\b\d{2}-\d{3}-\d{3}\b": "Matrikelnummer"}
+FORBIDDEN_PUBLIC = {r"\d{1,3}(\.\d{1,3}){3}": "IP-Adresse", r"\bCHF\b|\bFr\.\s*\d": "Betrag"}
 # Verweise wie «RSL Art. 23» werden automatisch verlinkt (englische Fassungen, rechtsgültig ist die deutsche)
 LAW = {"RSL": "https://www.philnat.unibe.ch/unibe/portal/fak_naturwis/content/e17061/e148293/e874794/190612_RSL_Phil-nat18_englisch_ger.pdf",
        "study plan": "https://www.unibe.ch/e1006/e15237/e1524876/231129_SP_NachhaltigeEntwicklung_def_English_final_ger.pdf"}
+title_of = lambda stem: re.sub(r"^\d+\s+", "", stem)  # «01 Planning a course» -> «Planning a course»
+MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".gif": "image/gif", ".webp": "image/webp"}
+
+# Notizen einlesen. Dateien, deren Name mit _ beginnt, sind Hinweise zum Vault und erscheinen nirgends.
+notes = {}
+for folder in FOLDERS:
+    for f in sorted((VAULT / folder).rglob("*.md")):
+        if f.name.startswith("_"):
+            continue
+        raw = f.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        for pat, name in (FORBIDDEN if folder == "internal" else FORBIDDEN | FORBIDDEN_PUBLIC).items():
+            if re.search(pat, raw):
+                raise SystemExit(f"{folder}/{f.name}: {name} gehört nicht hierher.")
+        m = re.match(r"---\n(.*?)\n---\n?(.*)", raw, flags=re.S)
+        meta, body = (yaml.safe_load(m[1]) or {}, m[2]) if m else ({}, raw)
+        title = title_of(f.stem)
+        page = {"id": re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"), "section": "Topics", "icon": "clipboard-list", "summary": "", "keywords": ""}
+        page |= {k: str(v) for k, v in meta.items() if v} | {"title": title, "folder": folder, "body": body}
+        if f.stem in notes or page["id"] in [n["id"] for n in notes.values()]:
+            raise SystemExit(f"{folder}/{f.name}: Name oder id gibt es schon.")
+        notes[f.stem] = page
+
+
+def obsidian(body, where, folder):
+    """Übersetzt die Schreibweisen von Obsidian in gewöhnliches Markdown."""
+    def embed(m):
+        name = re.split(r"\\?\|", m[1])[0].split("/")[-1]
+        hit = [p for d in FOLDERS for p in (VAULT / d).rglob(name)]
+        if len(hit) != 1 or hit[0].suffix.lower() not in MIME:
+            raise SystemExit(f"{where}: Bild «{name}» fehlt in {', '.join(FOLDERS)} oder ist kein Bild.")
+        return f'<img src="data:{MIME[hit[0].suffix.lower()]};base64,{base64.b64encode(hit[0].read_bytes()).decode()}" alt="{html.escape(hit[0].stem)}">'
+
+    def link(m):
+        target, _, alias = m[1].replace("\\|", "|").partition("|")
+        stem = target.split("#")[0].split("/")[-1]
+        if stem not in notes:
+            raise SystemExit(f"{where}: Der Link auf «{target}» führt zu keiner Notiz in {', '.join(FOLDERS)}.")
+        return f"[{alias or notes[stem]['title']}](#{notes[stem]['id']})"
+
+    body = re.sub(r"%%.*?%%", "", body, flags=re.S)  # Kommentare in Obsidian bleiben im Vault
+    body = re.sub(r"!\[\[(.+?)\]\]", embed, body)
+    body = re.sub(r"\[\[(.+?)\]\]", link, body)
+    body = re.sub(r"^> \[!\w+\][+-]? *(.*)$", lambda m: f"> **{m[1]}**  " if m[1] else ">", body, flags=re.M)
+    body = re.sub(r"(?<![\w(<\"'\[=/])(https?://[^\s<>|)]*[^\s<>|).,;:])", r"<\1>", body)
+    # Obsidian braucht vor einer Liste keine Leerzeile, Markdown schon
+    return re.sub(r"^(?!\s*(?:[-*+]|\d+\.) |\s*$|\s+)(.+)\n(?=(?:[-*+]|1\.) )", r"\1\n\n", body, flags=re.M)
+
+
 pages = []
-for f in sorted((ROOT / "content").glob("*.md")):
-    raw = f.read_text(encoding="utf-8")
-    for pat, name in FORBIDDEN.items():
-        if re.search(pat, raw):
-            raise SystemExit(f"{f.name}: {name} gehört nicht auf eine öffentliche Seite.")
-    head, body = raw.split("\n---\n", 1)
-    meta = dict(line.split(": ", 1) for line in head.splitlines())
+for stem, page in notes.items():
+    body = obsidian(page.pop("body"), f"{page['folder']}/{stem}", page["folder"])
     h = markdown.markdown(body, extensions=["tables", "sane_lists"])
     h = re.sub(r"==(.+?)==", r"<mark>\1</mark>", h)
     h = re.sub(r"(RSL|study plan) (Art\. \d+)", lambda m: f'<a href="{LAW[m[1]]}">{m[1]} {m[2]}</a>', h)
@@ -32,11 +80,11 @@ for f in sorted((ROOT / "content").glob("*.md")):
         if not all(parts):
             return m[0]
         return '<dl class="rows">' + "".join(f"<div><dt>{p[1]}</dt><dd>{p[2]}</dd></div>" for p in parts) + "</dl>"
-    h = re.sub(r"<ul>(.*?)</ul>", rows, h, flags=re.S)
+    h = re.sub(r"<ul>((?:(?!<ul>).)*?)</ul>", rows, h, flags=re.S)
     h = re.sub(r'(<h2>Required</h2>\s*<dl.*?</dl>)', r'<section class="req">\1</section>', h, flags=re.S)
-    if f.stem.endswith("rasci"):  # Rollenbeschreibungen einklappen
+    if page["id"] == "rasci":  # Rollenbeschreibungen einklappen
         h = re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h[23]>|$)", r"<details><summary>\1</summary>\2</details>", h, flags=re.S)
-    pages.append({"id": f.stem.split("-", 1)[1], "html": h, **meta})
+    pages.append({**page, "html": h})
 
 # Fahrplan pro Rolle: Aufgaben aus der RASCI-Tabelle, Regeln wörtlich aus den Themenseiten (Zuordnung in roadmap.json)
 SITE = "https://cdeteaching.github.io/coreteam/"
@@ -120,16 +168,22 @@ sections = "\n".join(
     for p in pages)
 icon = lambda n: re.sub(r'<!--.*?-->', '', (ROOT / 'assets/icons' / f'{n}.svg').read_text(encoding='utf-8'), flags=re.S).replace('<svg ', '<svg aria-hidden="true" fill="currentColor" ', 1)
 card = lambda p: f'<li><a href="#{p["id"]}">{icon(p["icon"])}<strong>{e(p["title"])}</strong><span>{e(p["summary"])}</span></a></li>'
+cards = lambda folder, section=None: "".join(card(p) for p in pages if p["folder"] == folder and section in (None, p["section"]))
+unknown = {p["section"] for p in pages if p["folder"] == "public-coreteam"} - {"Topics", "Programmes and roles"}
+if unknown:
+    raise SystemExit(f"section: {unknown} gibt es nicht. Möglich sind «Topics» und «Programmes and roles».")
+extra = "".join(f'<h2>{name}</h2><ul class="tiles">{cards(folder)}</ul>' for folder, name in [("internal", "Only in this internal version"), ("public-students", "For students")] if cards(folder))
+today = datetime.date.today().strftime("%d %B %Y").lstrip("0")
 t = (ROOT / "template.html").read_text(encoding="utf-8")
-out = (t.replace("{{situations}}", "".join(map(card, pages[:8]))).replace("{{reference}}", "".join(map(card, pages[8:])))
-        .replace("{{articles}}", sections).replace("{{roadmaps}}", templates))
+# Teile zwischen <!--public--> oder <!--internal--> und dem Schlusszeichen kommen nur in die jeweilige Fassung
+drop, keep = ("public", "internal") if INTERNAL else ("internal", "public")
+t = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", t, flags=re.S).replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
+out = (t.replace("{{situations}}", cards("public-coreteam", "Topics")).replace("{{reference}}", cards("public-coreteam", "Programmes and roles"))
+        .replace("{{extra}}", extra).replace("{{today}}", today).replace("{{articles}}", sections).replace("{{roadmaps}}", templates))
 # Logo und Schrift direkt einbetten, damit die Seite nichts von fremden Servern lädt
 for key, name, mime in [("logo", "cde-logo-en.png", "image/png"), ("roboto-400", "roboto-latin-400-normal.woff2", "font/woff2"),
                         ("roboto-700", "roboto-latin-700-normal.woff2", "font/woff2")]:
     out = out.replace("{{%s}}" % key, f"data:{mime};base64," + base64.b64encode((ROOT / "assets" / name).read_bytes()).decode())
-(ROOT / "docs").mkdir(exist_ok=True)
-(ROOT / "docs/index.html").write_text(out, encoding="utf-8")
-(ROOT / "docs/.nojekyll").touch()
 
 # PDF pro Rolle, nur neu gedruckt, wenn sich der Inhalt geändert hat (braucht Chrome oder Chromium)
 pdf_dir = ROOT / "docs/roadmaps"
@@ -143,7 +197,6 @@ chrome = next(filter(None, map(shutil.which, ["google-chrome", "chromium", "chro
 if not stamp.exists() or stamp.read_text().strip() != digest:
     if not chrome:
         raise SystemExit("Der Fahrplan hat sich geändert, für die PDFs fehlt Chrome oder Chromium.")
-    today = datetime.date.today().strftime("%d %B %Y").lstrip("0")
 
     def pdf(rid):
         name, body = roadmaps[rid]
@@ -159,4 +212,13 @@ if not stamp.exists() or stamp.read_text().strip() != digest:
     with concurrent.futures.ThreadPoolExecutor(3) as ex:
         list(ex.map(pdf, roadmaps))
     stamp.write_text(digest + "\n")
-print(f"{len(pages)} Seiten, {len(out)//1024} KB")
+if INTERNAL:  # alles in einer Datei: die PDFs stecken als Daten darin
+    pdfs = {rid: "data:application/pdf;base64," + base64.b64encode((pdf_dir / f"course-roadmap-{rid}.pdf").read_bytes()).decode() for rid in roadmaps}
+    out = out.replace("{{pdfs}}", json.dumps(pdfs))
+    target = ROOT / "dist/CDE-Teaching-intern.html"
+else:
+    target = ROOT / "docs/index.html"
+    (ROOT / "docs/.nojekyll").touch()
+target.parent.mkdir(exist_ok=True)
+target.write_text(out, encoding="utf-8")
+print(f"{target}: {len(pages)} Seiten, {len(out)//1024} KB")

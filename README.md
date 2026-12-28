@@ -2,9 +2,13 @@
 
 Öffentliche Seite mit Regeln und Informationen für Lehrbeteiligte am CDE.
 
-- `content/`: die Texte, eine Datei pro Thema (Markdown). Nur hier ändern. `==Text==` markiert offene Punkte gelb.
-- `template.html`: Aussehen und Suche.
-- `build.py`: erzeugt `docs/index.html` (`pip install markdown`, dann `python build.py`). Bricht ab bei IP-Adressen, Passwörtern, Matrikelnummern und Beträgen in CHF.
+Die Texte stehen im Obsidian-Vault «CDEteaching» (OneDrive des Lehreteams), eine Notiz pro Thema. Nur dort ändern.
+
+- `build.py`: `pip install markdown pyyaml`, dann
+  - `python build.py public <Vault>`: erzeugt `docs/index.html`, liest nur `public-coreteam`
+  - `python build.py internal <Vault>`: erzeugt `dist/CDE-Teaching-intern.html`, eine einzige Datei mit allen Ordnern. Sie gehört in den Vault, nie in dieses Repository.
+- Bricht ab bei Passwörtern und Matrikelnummern, in den `public`-Ordnern auch bei IP-Adressen und Beträgen in CHF, und bei Links auf Notizen, die in der Fassung fehlen.
+- `template.html`: Aussehen und Suche. Teile zwischen `<!--internal-->` oder `<!--public-->` gelten nur für diese Fassung.
 - `docs/`: die fertige Seite. GitHub Pages: Branch `main`, Ordner `/docs`.
 
 Das Repository und die Seite sind öffentlich. Keine Personennamen, Zugangsdaten oder Angaben zu Studierenden aufnehmen.
@@ -15,7 +19,7 @@ Farben, Schrift und Radien folgen dem CDE Design System (hell und dunkel), die W
 
 ## Fahrplan pro Rolle
 
-Das Fenster und die PDFs in `docs/roadmaps/` entstehen beim Bauen. Die Aufgaben kommen aus der Tabelle in `content/10-rasci.md`, die Regeln wörtlich aus den Themenseiten, die Zuordnung steht in `roadmap.json`. Wird eine Regel oder Aufgabe umbenannt, bricht `build.py` mit einem Hinweis ab. Für die PDFs braucht es Chrome oder Chromium.
+Das Fenster und die PDFs in `docs/roadmaps/` entstehen beim Bauen. Die Aufgaben kommen aus der Tabelle in der Notiz «10 Who does what (RASCI)», die Regeln wörtlich aus den Themenseiten, die Zuordnung steht in `roadmap.json`. Wird eine Regel oder Aufgabe umbenannt, bricht `build.py` mit einem Hinweis ab. Für die PDFs braucht es Chrome oder Chromium.
 
 ## Fehlermeldungen
 

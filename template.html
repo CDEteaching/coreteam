@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-name="Teaching at CDE<!--internal--> (internal)<!--/internal-->">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Icons: Font Awesome Free 6.7.2, fontawesome.com, CC BY 4.0. Font: Roboto, SIL OFL 1.1 -->
-<title>Teaching at CDE</title>
+<title>Teaching at CDE<!--internal--> (internal)<!--/internal--></title>
 <meta name="claude:search" content="Reference site for teaching staff at CDE: rules and practical information by situation, study programmes, RASCI matrix and info paper texts. People search in English or German and copy standard texts.">
 <meta name="robots" content="noindex">
 <meta name="description" content="Rules and practical information for teaching staff at the Centre for Development and Environment.">
@@ -23,6 +23,7 @@ header>div,main,footer{padding-inline:max(16px,calc((100vw - 1080px)/2))}
 .name{color:var(--tinte);text-decoration:none;font-size:20px;display:inline-flex;align-items:flex-end;min-height:44px}
 .lead{font-size:clamp(28px,4.4vw,46px);line-height:1.1;font-weight:400;margin:8px 0 22px;max-width:22ch;text-wrap:balance}
 body:not(.start) .lead{display:none}
+.stand{margin:0 0 14px;font-size:15px}
 form{display:flex;max-width:760px}
 input{flex:1;font:inherit;font-size:18px;min-height:54px;padding:10px 16px;border:0;border-radius:4px;background:var(--weiss);color:var(--tinte)}
 input::placeholder{color:#6b685f}
@@ -49,6 +50,7 @@ dialog{width:min(820px,calc(100vw - 24px));max-width:none;height:min(860px,calc(
 .steps{list-style:none;margin:0;padding:0!important}.steps li{padding:14px 0;border-bottom:1px solid var(--line)}.steps li:last-child{border:0}.steps b{font-weight:400;color:var(--mut)}.steps em{font-style:normal;color:var(--gruen);font-size:15px;margin-left:12px}.steps p{margin:4px 0 0}
 #rmd{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:4px;background:var(--oliv-dunkel);color:var(--weiss);font-weight:700;text-decoration:none}
 mark{background:var(--mark);color:inherit}
+article img{max-width:100%;height:auto}
 .scroll{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}thead th{background:var(--navy);color:#fff;border-bottom:0}tbody tr:nth-child(odd){background:var(--soft)}
 #rasci table{min-width:760px}#rasci th:not(:first-child),#rasci td:not(:first-child){text-align:center}#rasci td.on{background:var(--hit);font-weight:700;box-shadow:inset 3px 0 var(--akzent),inset -3px 0 var(--akzent)}#rasci th.on{background:var(--oliv-dunkel)}#rasci tr.off{display:none}
 .roles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 4px}
@@ -64,14 +66,15 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 <header>
 <div class="marke"><img src="{{logo}}" width="1073" height="1163" alt="University of Bern, CDE, Centre for Development and Environment"><a class="name" href="#home">Teaching at CDE</a></div>
 <div class="band">
-<p class="lead">Rules and practical information for teaching staff</p>
+<!--internal--><p class="stand"><strong>Internal version for the CDE teaching team.</strong> As of {{today}}.</p>
+<!--/internal--><p class="lead">Rules and practical information for teaching staff</p>
 <form role="search" id="f"><input id="q" type="search" autocomplete="off" aria-label="Search in English or German" placeholder="Search in English or German, e.g. late, krank, Spesen"></form></div>
 </header>
 <main>
 <section id="results" hidden><h1>Search results</h1><p id="count" role="status"></p><ul class="list" id="hits"></ul></section>
 <section id="home">
 <h2>Topics</h2><ul class="tiles">{{situations}}</ul>
-<div class="cols"><div><h2>Programmes and roles</h2><ul class="tiles two">{{reference}}</ul></div>
+<!--internal-->{{extra}}<!--/internal--><div class="cols"><div><h2>Programmes and roles</h2><ul class="tiles two">{{reference}}</ul></div>
 <div><h2>Internal, with UniBE login</h2><dl class="rows">
 <div><dt><a href="https://unibe365.sharepoint.com/teams/cde-lehre.az/Lists/Planning%20study%20programmes/AllItems.aspx?env=WebViewList">Planning list</a></dt><dd>Courses, assessments, deadlines</dd></div>
 <div><dt><a href="https://ilias.unibe.ch/go/crs/900306">ILIAS overview</a></dt><dd>Information and forms for all programmes</dd></div>
@@ -83,7 +86,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mut)
 {{roadmaps}}
 <dialog id="rm" aria-labelledby="rmt"><div class="rmh"><div><p>Course roadmap</p><h2 id="rmt"></h2></div><button type="button" id="rmx">Close</button></div><div class="rmb" id="rmb" tabindex="0"></div><div class="rmf"><a id="rmd" download>Download as PDF</a></div></dialog>
 </main>
-<footer><p class="report"><strong>Something wrong, missing or unclear?</strong> <a id="rg" href="https://github.com/CDEteaching/coreteam/issues/new?template=report.yml">Report it on GitHub</a> (public, needs a free account) or <a id="re" href="mailto:studienleitungne.cde@unibe.ch">by e-mail</a>. Please do not include any student data.</p>Centre for Development and Environment (CDE), University of Bern. Points under <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
+<footer><p class="report"><strong>Something wrong, missing or unclear?</strong> <!--public--><a id="rg" href="https://github.com/CDEteaching/coreteam/issues/new?template=report.yml">Report it on GitHub</a> (public, needs a free account) or <a id="re" href="mailto:studienleitungne.cde@unibe.ch">by e-mail</a><!--/public--><!--internal--><a id="re" href="mailto:studienleitungne.cde@unibe.ch">Report it by e-mail</a><!--/internal-->. Please do not include any student data.</p>Centre for Development and Environment (CDE), University of Bern. Points under <strong>Required</strong> apply to all our study programmes. The study regulations and the study plan take precedence. Questions: studienleitungne.cde@unibe.ch</footer>
 <script>{
 const $=i=>document.getElementById(i),q=$('q'),arts=[...document.querySelectorAll('article')];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -92,8 +95,8 @@ const idx=arts.flatMap(a=>{const t=a.querySelector('h1').textContent,out=[{a,t,s
  a.querySelectorAll('h2,h3,summary,li,p,tr,.rows>div').forEach(e=>{if(/^(H|SUMMARY)/.test(e.tagName)){h=e.textContent;out.push({a,t,s:h,e,x:norm(h),w:2});return}
   if(e.closest('li')&&e.tagName=='P')return;const s=(e.tagName=='TR'?[...e.cells].map(c=>c.innerText||c.textContent).filter(Boolean).join(' · '):e.tagName=='DIV'?[...e.children].map(c=>c.textContent).join(': '):e.textContent).trim();if(s)out.push({a,t,s,e,x:norm(s+' '+h),w:1})});return out});
 // Fehlermeldung: Name der offenen Seite mitgeben
-const report=t=>{const c=encodeURIComponent;$('rg').href='https://github.com/CDEteaching/coreteam/issues/new?template=report.yml&title='+c('['+t+'] ')+'&page='+c(t);$('re').href='mailto:studienleitungne.cde@unibe.ch?subject='+c('Teaching page: '+t)+'&body='+c('Page: '+t+'\n\nWhat is the problem?\n\nWhat should it say or do instead?\n')};
-const go=e=>{const id=(location.hash||'#home').slice(1),a=arts.find(x=>x.id==id);q.value='';$('results').hidden=true;$('home').hidden=!!a;arts.forEach(x=>x.hidden=x!=a);document.body.classList.toggle('start',!a);document.title=(a?a.querySelector('h1').textContent+' · ':'')+'Teaching at CDE';report(a?a.querySelector('h1').textContent:'Start page');scrollTo(0,0);if(a&&e)a.querySelector('h1').focus({preventScroll:true})};
+const report=t=>{const c=encodeURIComponent;if($('rg'))$('rg').href='https://github.com/CDEteaching/coreteam/issues/new?template=report.yml&title='+c('['+t+'] ')+'&page='+c(t);$('re').href='mailto:studienleitungne.cde@unibe.ch?subject='+c('Teaching page: '+t)+'&body='+c('Page: '+t+'\n\nWhat is the problem?\n\nWhat should it say or do instead?\n')};
+const go=e=>{const id=(location.hash||'#home').slice(1),a=arts.find(x=>x.id==id);q.value='';$('results').hidden=true;$('home').hidden=!!a;arts.forEach(x=>x.hidden=x!=a);document.body.classList.toggle('start',!a);document.title=(a?a.querySelector('h1').textContent+' · ':'')+document.documentElement.dataset.name;report(a?a.querySelector('h1').textContent:'Start page');scrollTo(0,0);if(a&&e)a.querySelector('h1').focus({preventScroll:true})};
 const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hidden){$('results').hidden=true;const id=location.hash.slice(1),a=arts.find(x=>x.id==id);$('home').hidden=!!a;if(a)a.hidden=false}return}
  const ws=v.split(/\s+/),seen={};const hits=idx.filter(i=>ws.every(w=>w.length<4?(' '+i.x.replace(/[^a-z0-9]+/g,' ')).includes(' '+w.replace(/[^a-z0-9]+/g,'')):i.x.includes(w))).sort((a,b)=>b.w-a.w).filter(i=>(seen[i.a.id]=(seen[i.a.id]||0)+1)<=4).slice(0,24);
  $('home').hidden=true;arts.forEach(x=>x.hidden=true);$('results').hidden=false;
@@ -102,10 +105,10 @@ const find=()=>{const v=norm(q.value.trim());if(v.length<2){if(!$('results').hid
   let t=i.s;const n=norm(t),p=n.length==t.length?n.indexOf(ws[0]):-1;const from=p>90?p-70:0;if(p>=0){s.append((from?'… ':'')+t.slice(from,p));const m=document.createElement('em');m.textContent=t.slice(p,p+ws[0].length);s.append(m,t.slice(p+ws[0].length,from+230)+(t.length>from+230?' …':''))}else s.textContent=t.slice(0,200);
   a.append(b,s);a.addEventListener('click',ev=>{ev.preventDefault();const same=location.hash==a.getAttribute('href');if(same)go(1);else{history.pushState(null,'',a.getAttribute('href'));go(1)}const d=i.e&&i.e.closest('details');if(d)d.open=true;if(i.e)i.e.scrollIntoView({block:'center'})});li.append(a);return li}))};
 q.addEventListener('input',find);$('f').addEventListener('submit',e=>{e.preventDefault();find()});addEventListener('hashchange',go);addEventListener('popstate',go);
-document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(b){const p=b.closest('.copy').querySelector('p'),o=b.dataset.o||=b.textContent,c=p.cloneNode(true);c.querySelectorAll('a').forEach(a=>a.replaceWith(`${a.textContent} (${a.href})`));let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied':'Selected, press Ctrl+C';setTimeout(()=>b.textContent=o,2500)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(b){const p=b.closest('.copy').querySelector('p'),o=b.dataset.o||=b.textContent,c=p.cloneNode(true);c.querySelectorAll('a').forEach(a=>a.replaceWith(`${a.textContent} (${a.href})`));let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch{const x=document.createElement('textarea');x.value=c.textContent;b.after(x);x.select();ok=document.execCommand('copy');x.remove()}if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied':'Selected, press Ctrl+C';setTimeout(()=>b.textContent=o,2500)}});
 // Fahrplan pro Rolle als Fenster, das PDF liegt fertig unter roadmaps/
-const maps=[...document.querySelectorAll('template[id^=rm-]')],dlg=$('rm');
-const openMap=m=>{$('rmt').textContent=m.dataset.name;$('rmb').replaceChildren(m.content.cloneNode(true));$('rmd').href='roadmaps/course-roadmap-'+m.id.slice(3)+'.pdf';dlg.showModal();$('rmb').scrollTop=0};
+const maps=[...document.querySelectorAll('template[id^=rm-]')],dlg=$('rm')<!--internal-->,pdfs={{pdfs}}<!--/internal-->;
+const openMap=m=>{$('rmt').textContent=m.dataset.name;$('rmb').replaceChildren(m.content.cloneNode(true));<!--public-->$('rmd').href='roadmaps/course-roadmap-'+m.id.slice(3)+'.pdf';<!--/public--><!--internal-->$('rmd').href=pdfs[m.id.slice(3)];$('rmd').download='course-roadmap-'+m.id.slice(3)+'.pdf';<!--/internal-->dlg.showModal();$('rmb').scrollTop=0};
 $('rmx').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.closest('a[href^="#"]'))dlg.close()});
 // RASCI: eigene Rolle wählen
 const tb=document.querySelector('#rasci table');if(tb){const rows=[...tb.rows],names=[...rows[0].cells].map(c=>c.textContent),box=document.createElement('div');box.className='roles';box.innerHTML='<span>Your roadmap as:</span>';let cur=0;
