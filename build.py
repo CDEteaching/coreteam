@@ -1,6 +1,6 @@
 """Baut aus den Notizen im Vault «CDEteaching» die öffentliche Seite (docs/index.html) oder die interne Datei (dist/).
 Aufruf: pip install markdown pyyaml && python build.py public|internal <Ordner des Vaults>"""
-import base64, concurrent.futures, datetime, hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile
+import base64, concurrent.futures, datetime, hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile, urllib.parse
 import markdown, yaml
 
 ROOT = pathlib.Path(__file__).parent
@@ -215,6 +215,16 @@ if not stamp.exists() or stamp.read_text().strip() != digest:
 if INTERNAL:  # alles in einer Datei: die PDFs stecken als Daten darin
     pdfs = {rid: "data:application/pdf;base64," + base64.b64encode((pdf_dir / f"course-roadmap-{rid}.pdf").read_bytes()).decode() for rid in roadmaps}
     out = out.replace("{{pdfs}}", json.dumps(pdfs))
+    # Serverpfade werden zu Links. Die Adresse steht nur im Vault, nie in diesem öffentlichen Repository.
+    server_note = VAULT / "internal/_Server.md"
+    server = re.search(r"\\\\([\w.-]+)", server_note.read_text(encoding="utf-8-sig")) if server_note.exists() else None
+    if server:
+        def server_link(m):
+            path = html.unescape(m[1])
+            url = f"file://{server[1]}" + urllib.parse.quote(path.replace("\\", "/"))
+            return (f'<a href="{url}" target="_blank">{m[0]}</a> <button type="button" class="cpp" title="Copy path" aria-label="Copy path" '
+                    f'data-p="{html.escape(chr(92) * 2 + server[1] + path)}">{icon("copy")}</button>')
+        out = re.sub(r"<code>(\\education\\[^<]*)</code>", server_link, out)
     target = ROOT / "dist/CDE-Teaching-intern.html"
 else:
     target = ROOT / "docs/index.html"
