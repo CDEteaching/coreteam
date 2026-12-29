@@ -241,6 +241,12 @@ if INTERNAL:  # alles in einer Datei: die PDFs stecken als Daten darin
             return (f'<a href="{url}" target="_blank">{m[0]}</a> <button type="button" class="cpp" title="Copy path" aria-label="Copy path" '
                     f'data-p="{html.escape(chr(92) * 2 + server[1] + path)}">{icon("copy")}</button>')
         out = re.sub(r"<code>(\\education\\[^<]*)</code>", server_link, out)
+    # Meldeknopf: der Link zum Formular steht nur im Vault. THEMA darin wird durch den Titel der Seite ersetzt.
+    form_note = VAULT / "internal/_Meldeformular.md"
+    form = re.search(r"https://forms\.[^\s<>`]+", form_note.read_text(encoding="utf-8-sig")) if form_note.exists() else None
+    if form and form[0].count("THEMA") != 1:
+        raise SystemExit("internal/_Meldeformular.md: Im Link muss THEMA genau einmal vorkommen.")
+    out = out.replace("{{form}}", json.dumps(form[0] if form else ""))
     target = ROOT / "dist/CDE-Teaching-intern.html"
 elif MODE == "students":
     target = ROOT / "dist/students/index.html"
